@@ -13,8 +13,8 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233b82f6'/><text y='.9em' font-size='55' font-weight='900' font-family='Arial' fill='white' x='50%' text-anchor='middle' dominant-baseline='auto' dy='0.1em'>LB</text></svg>">
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233b82f6'/><text y='.9em' font-size='55' font-weight='900' font-family='Arial' fill='white' x='50%' text-anchor='middle' dominant-baseline='auto' dy='0.1em'>LB</text></svg>">
     <meta name="theme-color" content="#3b82f6">
-    <link rel="stylesheet" href="admin.css?v=2">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css?v=4">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body class="admin-page">
@@ -62,60 +62,65 @@
 
     <!-- PAINEL -->
     <div id="admin-panel" class="admin-panel" style="display:none;">
-        <aside class="admin-sidebar">
+        <aside class="admin-sidebar" id="admin-sidebar">
             <div class="sidebar-header">
                 <span class="logo-text">LB</span>
-                <span class="sidebar-title">Painel Admin</span>
+                <span class="sidebar-title">Console ADM</span>
+                <button type="button" class="sidebar-collapse-btn" onclick="toggleSidebarCollapse()" title="Recolher/expandir menu" aria-label="Recolher menu lateral">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
             </div>
             <nav class="sidebar-nav">
-                <div class="sidebar-section-label">Principal</div>
-                <a href="#" class="nav-item active" data-section="dashboard">
-                    <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+                <div class="sidebar-section-label">Operação</div>
+                <a href="#" class="nav-item active" data-section="dashboard" title="Visão Geral">
+                    <i class="fas fa-chart-pie"></i><span>Visão Geral</span>
                 </a>
-                <a href="#" class="nav-item" data-section="imoveis">
+                <a href="#" class="nav-item" data-section="imoveis" title="Imóveis">
                     <i class="fas fa-building"></i><span>Imóveis</span>
                     <span class="nav-badge" id="badge-imoveis">0</span>
                 </a>
-                <a href="#" class="nav-item" data-section="adicionar">
-                    <i class="fas fa-plus-circle"></i><span>Adicionar Imóvel</span>
+                <a href="#" class="nav-item" data-section="adicionar" title="Novo Imóvel">
+                    <i class="fas fa-plus-circle"></i><span>Novo Imóvel</span>
                 </a>
-                <a href="#" class="nav-item" data-section="lixeira">
-                    <i class="fas fa-trash-alt"></i><span>Lixeira</span>
-                    <span class="nav-badge nav-badge-red" id="badge-lixeira" style="display:none;background:var(--red)">0</span>
-                </a>
-                <div class="sidebar-section-label" style="margin-top:.5rem;">Relatórios & Leads</div>
-                <a href="#" class="nav-item" data-section="crm">
+                <a href="#" class="nav-item" data-section="crm" title="CRM / Leads">
                     <i class="fas fa-bullseye"></i><span>CRM / Leads</span>
                     <span class="nav-badge nav-badge-green" id="badge-leads" style="display:none;background:var(--green)">0</span>
                 </a>
-                <a href="#" class="nav-item" data-section="analytics">
+
+                <div class="sidebar-section-label" style="margin-top:.55rem;">Crescimento</div>
+                <a href="#" class="nav-item" data-section="analytics" title="Analytics">
                     <i class="fas fa-chart-bar"></i><span>Analytics</span>
                 </a>
-                <a href="#" class="nav-item" data-section="visitas">
-                    <i class="fas fa-eye"></i><span>Visitas ao Site</span>
+                <a href="#" class="nav-item" data-section="visitas" title="Visitas ao Site">
+                    <i class="fas fa-eye"></i><span>Visitas</span>
                 </a>
-                <a href="#" class="nav-item" data-section="perfil">
-                    <i class="fas fa-users"></i><span>Perfil de Visitante</span>
+                <a href="#" class="nav-item" data-section="perfil" title="Visitantes">
+                    <i class="fas fa-users"></i><span>Visitantes</span>
                 </a>
-                <a href="#" class="nav-item" data-section="chat-logs">
-                    <i class="fas fa-comments"></i><span>Chat do Assistente</span>
+                <a href="#" class="nav-item" data-section="banner" title="Banner Promo">
+                    <i class="fas fa-image"></i><span>Banner Promo</span>
+                </a>
+
+                <div class="sidebar-section-label" style="margin-top:.55rem;">Sistema</div>
+                <a href="#" class="nav-item" data-section="site" title="Config. do Site">
+                    <i class="fas fa-sliders-h"></i><span>Config. do Site</span>
+                </a>
+                <a href="#" class="nav-item" data-section="lixeira" title="Lixeira">
+                    <i class="fas fa-trash-alt"></i><span>Lixeira</span>
+                    <span class="nav-badge nav-badge-red" id="badge-lixeira" style="display:none;background:var(--red)">0</span>
+                </a>
+                <a href="#" class="nav-item" data-section="chat-logs" title="Chat Logs">
+                    <i class="fas fa-comments"></i><span>Chat Logs</span>
                     <span class="nav-badge" id="badge-chat-logs" style="display:none;background:var(--purple)">0</span>
                 </a>
-                <div class="sidebar-section-label" style="margin-top:.5rem;">Sistema</div>
-                <a href="#" class="nav-item" data-section="seguranca">
+                <a href="#" class="nav-item" data-section="seguranca" title="Segurança">
                     <i class="fas fa-shield-alt"></i><span>Segurança</span>
                     <span class="nav-badge nav-badge-red" id="badge-seguranca" style="display:none;background:var(--red)">!</span>
                 </a>
-                <a href="#" class="nav-item" data-section="site">
-                    <i class="fas fa-sliders-h"></i><span>Config. do Site</span>
+                <a href="#" class="nav-item" data-section="saude" title="Saúde do Sistema">
+                    <i class="fas fa-heartbeat"></i><span>Saúde</span>
                 </a>
-                <a href="#" class="nav-item" data-section="banner">
-                    <i class="fas fa-image"></i><span>Banner Promo</span>
-                </a>
-                <a href="#" class="nav-item" data-section="saude">
-                    <i class="fas fa-heartbeat"></i><span>Saúde do Sistema</span>
-                </a>
-                <a href="#" class="nav-item" data-section="configuracoes">
+                <a href="#" class="nav-item" data-section="configuracoes" title="Configurações">
                     <i class="fas fa-cog"></i><span>Configurações</span>
                 </a>
             </nav>
@@ -136,7 +141,7 @@
                 <div class="admin-quick-search" id="admin-quick-search">
                     <div class="qs-input-wrap">
                         <i class="fas fa-search qs-icon"></i>
-                        <input type="text" id="qs-input" class="qs-input" placeholder="Busca rápida... (Ctrl+K)" autocomplete="off" spellcheck="false">
+                        <input type="text" id="qs-input" class="qs-input" placeholder="Buscar imóveis, leads ou seções... (Ctrl+K)" autocomplete="off" spellcheck="false">
                         <kbd class="qs-kbd">Ctrl+K</kbd>
                     </div>
                     <div class="qs-results" id="qs-results" style="display:none;"></div>
@@ -158,83 +163,114 @@
                     <span id="security-alert-msg" style="color:var(--text-secondary);font-size:.83rem;">Há logins suspeitos detectados.</span>
                     <a href="#" onclick="showSection('seguranca');return false;" style="margin-left:auto;color:var(--red);font-size:.8rem;font-weight:600;text-decoration:none;">Ver Segurança <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon blue"><i class="fas fa-building"></i></div>
-                        <div class="stat-info"><span class="stat-value" id="total-imoveis">0</span><span class="stat-label">Total de Imóveis</span></div>
+                <!-- Banner de boas-vindas & Ação Rápida -->
+                <div class="dash-welcome-strip">
+                    <div>
+                        <h3 id="dash-greeting-title" class="dash-greeting-title">Central de Operações</h3>
+                        <p class="dash-greeting-sub">Acompanhe leads quentes, qualidade dos anúncios e desempenho do catálogo em tempo real.</p>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-icon green"><i class="fas fa-map-marker-alt"></i></div>
-                        <div class="stat-info"><span class="stat-value" id="total-bairros">0</span><span class="stat-label">Bairros Atendidos</span></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon purple"><i class="fas fa-bed"></i></div>
-                        <div class="stat-info"><span class="stat-value" id="media-quartos">0</span><span class="stat-label">Média de Quartos</span></div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon amber"><i class="fas fa-dollar-sign"></i></div>
-                        <div class="stat-info"><span class="stat-value" id="preco-medio">R$ 0</span><span class="stat-label">Preço Médio</span></div>
+                    <div class="dash-welcome-right">
+                        <span class="dash-online-pill" title="Visitantes nos últimos 5 minutos">
+                            <span class="online-pulse-dot"></span>
+                            <strong id="dash-online-agora">0</strong> online agora
+                        </span>
+                        <button type="button" onclick="novoImovel()" class="btn-primary">
+                            <i class="fas fa-plus"></i> Novo Imóvel
+                        </button>
                     </div>
                 </div>
 
-                <!-- Cards de visitas no dashboard -->
-                <div class="dash-visitas-row" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
-                    <div class="dash-visitas-card">
-                        <div class="dash-visitas-icon"><i class="fas fa-eye"></i></div>
-                        <div class="dash-visitas-info">
-                            <span class="dash-visitas-value" id="dash-visitas-total">—</span>
-                            <span class="dash-visitas-label">Visitas ao site</span>
-                        </div>
-                        <a href="#" onclick="showSection('visitas');return false;" class="dash-visitas-link">Ver relatório <i class="fas fa-arrow-right"></i></a>
+                <!-- 4 KPIs principais acionáveis -->
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="openImoveisFiltered('disponivel')" style="cursor:pointer;" title="Ver imóveis disponíveis">
+                        <div class="stat-icon green"><i class="fas fa-building"></i></div>
+                        <div class="stat-info"><span class="stat-value" id="total-disponiveis">0</span><span class="stat-label">Disponíveis (<span id="total-imoveis">0</span> total)</span></div>
                     </div>
-                    <div class="dash-visitas-card">
-                        <div class="dash-visitas-icon" style="background:var(--green-soft);color:var(--green)"><i class="fas fa-users"></i></div>
-                        <div class="dash-visitas-info">
-                            <span class="dash-visitas-value" id="dash-visitas-unique">—</span>
-                            <span class="dash-visitas-label">Visitantes únicos hoje</span>
-                        </div>
-                        <a href="#" onclick="showSection('visitas');return false;" class="dash-visitas-link">Ver relatório <i class="fas fa-arrow-right"></i></a>
+                    <div class="stat-card" onclick="openImoveisFiltered('destaque')" style="cursor:pointer;" title="Filtrar destaques na Home">
+                        <div class="stat-icon amber"><i class="fas fa-star"></i></div>
+                        <div class="stat-info"><span class="stat-value" id="total-destaques">0</span><span class="stat-label">Destaques na Home</span></div>
                     </div>
-                    <!-- Online agora — atualizado via onSnapshot da coleção presenca -->
-                    <div class="dash-visitas-card">
-                        <div class="dash-visitas-icon" style="background:rgba(34,197,94,.2);color:var(--green);">
-                            <i class="fas fa-circle" style="font-size:.7rem;animation:pulse 1.2s ease-in-out infinite;"></i>
-                        </div>
-                        <div class="dash-visitas-info">
-                            <span class="dash-visitas-value" id="dash-online-agora" style="color:var(--green);">0</span>
-                            <span class="dash-visitas-label">Online agora</span>
-                        </div>
-                        <span style="font-size:.65rem;color:var(--text-muted);padding:.2rem .5rem;background:var(--bg-elevated);border-radius:6px;white-space:nowrap;">últimos 5 min</span>
+                    <div class="stat-card" onclick="showSection('crm')" style="cursor:pointer;" title="Abrir CRM / Leads">
+                        <div class="stat-icon blue"><i class="fas fa-bullseye"></i></div>
+                        <div class="stat-info"><span class="stat-value" id="dash-leads-novos">0</span><span class="stat-label">Leads aguardando</span></div>
                     </div>
-                    <div class="dash-visitas-card">
-                        <div class="dash-visitas-icon" style="background:var(--amber-soft);color:var(--amber)"><i class="fas fa-fire"></i></div>
-                        <div class="dash-visitas-info" id="dash-imovel-top">
-                            <strong style="color:var(--text-muted)">Nenhum ainda</strong><span>hoje</span>
-                        </div>
-                        <a href="#" onclick="showSection('perfil');return false;" class="dash-visitas-link">Perfil <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                    <div class="dash-visitas-card">
-                        <div class="dash-visitas-icon" style="background:var(--purple-soft);color:var(--purple)"><i class="fas fa-link"></i></div>
-                        <div class="dash-visitas-info">
-                            <span class="dash-visitas-value" id="dash-links-copiados">—</span>
-                            <span class="dash-visitas-label">Links copiados hoje</span>
-                        </div>
-                        <a href="#" onclick="showSection('perfil');return false;" class="dash-visitas-link">Ver perfil <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                    <!-- Status Firestore -->
-                    <div class="dash-visitas-card" id="dash-firestore-card">
-                        <div class="dash-visitas-icon" style="background:rgba(59,130,246,.14);color:var(--accent)"><i class="fas fa-database"></i></div>
-                        <div class="dash-visitas-info">
-                            <span class="dash-visitas-value" id="dash-firestore-ok">—</span>
-                            <span class="dash-visitas-label" id="dash-firestore-meta">Status Firestore</span>
-                        </div>
-                        <a href="#" onclick="showSection('saude');return false;" class="dash-visitas-link">Saúde <i class="fas fa-arrow-right"></i></a>
+                    <div class="stat-card" onclick="showSection('visitas')" style="cursor:pointer;" title="Ver relatório de visitas">
+                        <div class="stat-icon purple"><i class="fas fa-eye"></i></div>
+                        <div class="stat-info"><span class="stat-value" id="dash-visitas-7d">—</span><span class="stat-label">Visitas (7 dias)</span></div>
                     </div>
                 </div>
-                <!-- Indicador tempo real -->
-                <div class="dash-realtime-hint">
-                    <span style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 6px var(--green);animation:pulse 1.5s infinite;flex-shrink:0;"></span>
-                    <span>Monitorando em tempo real — novas visitas e links aparecem automaticamente</span>
+
+                <!-- CENTRAL DE AÇÕES DO DIA + GRÁFICO & FUNIL -->
+                <div class="ops-command-grid">
+                    <!-- Coluna Esquerda: Leads Quentes + Radar de Qualidade -->
+                    <div class="ops-stack">
+                        <div class="dashboard-card">
+                            <div class="card-head-row">
+                                <h3><i class="fab fa-whatsapp" style="color:var(--green);"></i> Leads aguardando resposta</h3>
+                                <a href="#" onclick="showSection('crm');return false;" class="card-head-link">Abrir CRM <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <div id="dash-hot-leads" class="ops-list">
+                                <p class="empty-message">Carregando leads…</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-head-row">
+                                <h3><i class="fas fa-clipboard-check" style="color:var(--amber);"></i> Radar de qualidade do catálogo</h3>
+                                <span id="dash-catalog-score-pill" class="score-pill-badge">—</span>
+                            </div>
+                            <div id="dash-quality-alerts" class="ops-list">
+                                <p class="empty-message">Analisando imóveis…</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Gráfico 7 dias + Funil + Top Vistos -->
+                    <div class="ops-stack">
+                        <div class="dashboard-card">
+                            <div class="card-head-row">
+                                <h3><i class="fas fa-chart-area" style="color:var(--accent);"></i> Visitas dos últimos 7 dias</h3>
+                                <span style="font-size:.75rem;color:var(--text-secondary);">Hoje: <strong id="dash-visitas-unique" style="color:var(--text-primary);">—</strong> únicos</span>
+                            </div>
+                            <div id="dash-7d-chart" class="dash-svg-chart-wrap"></div>
+                            <div class="dash-funnel-row" id="dash-funnel-row">
+                                <div class="funnel-step"><span>Visitas totais</span><strong id="dash-visitas-total">—</strong></div>
+                                <div class="funnel-arrow"><i class="fas fa-chevron-right"></i></div>
+                                <div class="funnel-step"><span>Views imóveis</span><strong id="dash-views-imoveis">—</strong></div>
+                                <div class="funnel-arrow"><i class="fas fa-chevron-right"></i></div>
+                                <div class="funnel-step"><span>Links copiados</span><strong id="dash-links-copiados">—</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-head-row">
+                                <h3><i class="fas fa-fire" style="color:var(--amber);"></i> Imóveis mais vistos</h3>
+                                <a href="#" onclick="showSection('perfil');return false;" class="card-head-link">Detalhes <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <div id="dash-imovel-top" class="ops-list">
+                                <p class="empty-message">Carregando audiência…</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra secundária de métricas rápidas & saúde -->
+                <div class="dash-quick-bar">
+                    <div class="dash-quick-meta">
+                        <span><i class="fas fa-handshake" style="color:var(--purple);"></i> <strong id="total-vendidos">0</strong> vendidos</span>
+                        <span><i class="fas fa-map-marker-alt" style="color:var(--accent);"></i> <strong id="total-bairros">0</strong> bairros</span>
+                        <span><i class="fas fa-bed" style="color:var(--amber);"></i> média <strong id="media-quartos">0</strong> qts</span>
+                        <span><i class="fas fa-tag" style="color:var(--green);"></i> preço médio <strong id="preco-medio">R$ 0</strong></span>
+                        <span><i class="fas fa-database" style="color:var(--accent);"></i> Firestore: <strong id="dash-firestore-ok">—</strong> <small id="dash-firestore-meta" style="color:var(--text-muted);"></small></span>
+                    </div>
+                    <div class="dash-quick-actions">
+                        <button type="button" onclick="showSection('imoveis')" class="btn-secondary" style="padding:.46rem .9rem;font-size:.8rem;">
+                            <i class="fas fa-th-large"></i> Catálogo
+                        </button>
+                        <button type="button" onclick="showSection('saude')" class="btn-secondary" style="padding:.46rem .9rem;font-size:.8rem;">
+                            <i class="fas fa-heartbeat"></i> Saúde
+                        </button>
+                    </div>
                 </div>
 
                 <div class="dashboard-grid">
@@ -259,8 +295,6 @@
                     <h3><i class="fas fa-bug"></i> Últimos erros do site público</h3>
                     <div id="saude-erros-content"></div>
                 </div>
-            </section>
-
             </section>
 
             <!-- CRM / LEADS DASHBOARD -->
@@ -318,10 +352,40 @@
 
             <!-- IMÓVEIS -->
             <section id="section-imoveis" class="admin-section">
+                <div class="imoveis-top-toolbar">
+                    <div class="imoveis-quick-pills" id="imoveis-quick-pills" style="margin-bottom:0;">
+                        <button type="button" class="qpill active" data-qfilter="" onclick="setImoveisQuickFilter('')">Todos <span id="qpill-all">0</span></button>
+                        <button type="button" class="qpill" data-qfilter="disponivel" onclick="setImoveisQuickFilter('disponivel')">Disponíveis <span id="qpill-disp">0</span></button>
+                        <button type="button" class="qpill" data-qfilter="destaque" onclick="setImoveisQuickFilter('destaque')">★ Destaques <span id="qpill-dest">0</span></button>
+                        <button type="button" class="qpill" data-qfilter="vendido" onclick="setImoveisQuickFilter('vendido')">Vendidos <span id="qpill-vend">0</span></button>
+                        <button type="button" class="qpill" data-qfilter="oculto" onclick="setImoveisQuickFilter('oculto')">Ocultos <span id="qpill-ocul">0</span></button>
+                    </div>
+                    <div class="view-mode-toggle" role="group" aria-label="Alternar modo de visualização">
+                        <button type="button" class="vmt-btn active" id="vmt-grid" onclick="setImoveisViewMode('grid')" title="Grade visual">
+                            <i class="fas fa-th-large"></i><span>Grade</span>
+                        </button>
+                        <button type="button" class="vmt-btn" id="vmt-table" onclick="setImoveisViewMode('table')" title="Tabela compacta">
+                            <i class="fas fa-list"></i><span>Tabela</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barra de Ações em Lote (visível ao marcar checkboxes) -->
+                <div id="bulk-actions-bar" class="bulk-actions-bar" style="display:none;">
+                    <span class="bulk-count"><strong id="bulk-selected-count">0</strong> selecionado(s)</span>
+                    <div class="bulk-btns">
+                        <button type="button" class="btn-secondary" onclick="runBulkAction('destaque')"><i class="fas fa-star" style="color:var(--amber);"></i> Destacar</button>
+                        <button type="button" class="btn-secondary" onclick="runBulkAction('disponivel')"><i class="fas fa-check-circle" style="color:var(--green);"></i> Disponível</button>
+                        <button type="button" class="btn-secondary" onclick="runBulkAction('oculto')"><i class="fas fa-eye-slash" style="color:var(--purple);"></i> Ocultar</button>
+                        <button type="button" class="btn-danger" onclick="runBulkAction('lixeira')" style="padding:.42rem .8rem;font-size:.78rem;"><i class="fas fa-trash"></i> Lixeira</button>
+                        <button type="button" class="btn-secondary" onclick="clearBulkSelection()">Limpar</button>
+                    </div>
+                </div>
+
                 <div class="section-header">
                     <div class="search-box">
                         <i class="fas fa-search"></i>
-                        <input type="text" id="search-imoveis" placeholder="Buscar por título, bairro...">
+                        <input type="text" id="search-imoveis" placeholder="Buscar por título, bairro, selo ou diferencial...">
                     </div>
                     <div class="filter-actions">
                         <select id="filter-bairro"><option value="">Todos os bairros</option></select>
@@ -331,341 +395,490 @@
                             <option value="reservado">Reservado</option>
                             <option value="vendido">Vendido</option>
                             <option value="alugado">Alugado</option>
+                            <option value="oculto">Oculto</option>
                         </select>
-                        <button onclick="exportarImoveisCSV()" class="btn-secondary" title="Exportar imóveis em planilha CSV"><i class="fas fa-file-csv"></i> Exportar</button>
-                        <button onclick="novoImovel()" class="btn-primary"><i class="fas fa-plus"></i> Novo Imóvel</button>
+                        <button type="button" onclick="exportarImoveisCSV()" class="btn-secondary" title="Exportar imóveis em planilha CSV"><i class="fas fa-file-csv"></i> Exportar</button>
+                        <button type="button" onclick="novoImovel()" class="btn-primary"><i class="fas fa-plus"></i> Novo Imóvel</button>
                     </div>
                 </div>
-                <div class="table-container">
+
+                <!-- Modo Grade Visual -->
+                <div id="imoveis-grid-view" class="admin-imoveis-grid"></div>
+
+                <!-- Modo Tabela Compacta -->
+                <div class="table-container" id="imoveis-table-wrap" style="display:none;">
                     <table class="data-table">
-                        <thead><tr><th>Foto</th><th>Título</th><th>Bairro</th><th>Quartos</th><th>Área</th><th>Status</th><th>Preço</th><th>Ações</th></tr></thead>
+                        <thead><tr><th style="width:36px;"><input type="checkbox" id="bulk-select-all" onchange="toggleSelectAllImoveis(this.checked)" aria-label="Selecionar todos"></th><th>Foto</th><th>Imóvel</th><th>Bairro</th><th>Qualidade</th><th>Status</th><th>Preço</th><th>Ações rápidas</th></tr></thead>
                         <tbody id="imoveis-table-body"></tbody>
                     </table>
                 </div>
             </section>
 
-            <!-- ADICIONAR / EDITAR -->
+            <!-- ADICIONAR / EDITAR (FORMULÁRIO MODULAR + LIVE PREVIEW) -->
             <section id="section-adicionar" class="admin-section">
-                <div class="form-container">
-                    <form id="imovel-form" class="imovel-form">
-                        <input type="hidden" id="imovel-id">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="imovel-titulo">Título do Imóvel *</label>
-                                <input type="text" id="imovel-titulo" placeholder="Ex: Apartamento Moderno em Ipanema" required>
-                            </div>
-                        </div>
-                        <div class="form-row two-columns">
-                            <div class="form-group">
-                                <label for="imovel-bairro">Bairro *</label>
-                                <select id="imovel-bairro" required>
-                                    <option value="">Selecione...</option>
-                                    <optgroup label="Zona Sul">
-                                        <option value="Ipanema">Ipanema</option>
-                                        <option value="Leblon">Leblon</option>
-                                        <option value="Copacabana">Copacabana</option>
-                                        <option value="Botafogo">Botafogo</option>
-                                        <option value="Flamengo">Flamengo</option>
-                                    </optgroup>
-                                    <optgroup label="Barra &amp; Região Oeste">
-                                        <option value="Barra da Tijuca">Barra da Tijuca</option>
-                                        <option value="Barra Olímpica">Barra Olímpica</option>
-                                        <option value="Recreio dos Bandeirantes">Recreio dos Bandeirantes</option>
-                                        <option value="Jacarepaguá">Jacarepaguá</option>
-                                        <option value="Vargem Grande">Vargem Grande</option>
-                                        <option value="Vargem Pequena">Vargem Pequena</option>
-                                        <option value="Pedra de Guaratiba">Pedra de Guaratiba</option>
-                                        <option value="Grumari">Grumari</option>
-                                        <option value="Camorim">Camorim</option>
-                                        <option value="Taquara">Taquara</option>
-                                        <option value="Curicica">Curicica</option>
-                                    </optgroup>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="imovel-quartos">Número de Quartos</label>
-                                <input type="number" id="imovel-quartos" min="0" max="10" placeholder="2">
-                                <small>Deixe 0 para terrenos</small>
-                            </div>
-                        </div>
-                        <div style="padding:.55rem .9rem;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.12);border-radius:var(--radius-sm);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--green);">
-                            <i class="fas fa-list-ul"></i> Detalhes opcionais — preencha o que souber
-                        </div>
-                        
-                        <div class="form-row three-columns">
-                            <div class="form-group">
-                                <label for="imovel-suites">Suítes</label>
-                                <input type="number" id="imovel-suites" min="0" max="10" placeholder="0" value="0">
-                                <small>Quartos com banheiro privativo</small>
-                            </div>
-                            <div class="form-group">
-                                <label for="imovel-banheiros">Banheiros totais</label>
-                                <input type="number" id="imovel-banheiros" min="0" max="20" placeholder="0" value="0">
-                                <small>Incluindo lavabos e suítes</small>
-                            </div>
-                            <div class="form-group">
-                                <label for="imovel-andar">Andar</label>
-                                <input type="number" id="imovel-andar" min="0" max="100" placeholder="Ex: 5">
-                                <small>Deixe vazio se não souber</small>
-                            </div>
-                        </div>
-                        <div class="form-row three-columns">
-                            <div class="form-group">
-                                <label for="imovel-sol">Posição solar</label>
-                                <select id="imovel-sol">
-                                    <option value="">Não informado</option>
-                                    <option value="manha">☀️ Sol da manhã</option>
-                                    <option value="tarde">🌅 Sol da tarde</option>
-                                    <option value="manha-tarde">☀️🌅 Sol manhã e tarde</option>
-                                    <option value="noite">🌙 Noite / Sem sol direto</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="imovel-posicao">Posição no prédio</label>
-                                <select id="imovel-posicao">
-                                    <option value="">Não informado</option>
-                                    <option value="frente">Frente</option>
-                                    <option value="fundos">Fundos</option>
-                                    <option value="lateral">Lateral</option>
-                                    <option value="esquina">Esquina</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="imovel-mobiliado">Mobiliado</label>
-                                <select id="imovel-mobiliado">
-                                    <option value="">Não informado</option>
-                                    <option value="nao">Não mobiliado</option>
-                                    <option value="semi">Semi-mobiliado</option>
-                                    <option value="sim">Mobiliado</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-row two-columns">
-                            <div class="form-group">
-                                <label for="imovel-area-privativa">Área Privativa (m²)</label>
-                                <input type="number" id="imovel-area-privativa" min="0" placeholder="Ex: 75">
-                                <small>Diferente da área total se houver</small>
-                            </div>
-                            <div class="form-group">
-                                <label for="imovel-total-andares">Total de andares do prédio</label>
-                                <input type="number" id="imovel-total-andares" min="0" placeholder="Ex: 20">
-                                <small>Opcional</small>
-                            </div>
-                        </div>
-                        <div class="form-row two-columns">
-                            <div class="form-group">
-                                <label for="imovel-tipo">Tipo *</label>
-                                <select id="imovel-tipo" required>
-                                    <option value="Apartamento">Apartamento</option>
-                                    <option value="Casa">Casa</option>
-                                    <option value="Cobertura">Cobertura</option>
-                                    <option value="Comercial">Comercial</option>
-                                    <option value="Terreno">🏗️ Terreno</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="imovel-status">Status *</label>
-                                <select id="imovel-status" required>
-                                    <option value="disponivel">✅ Disponível</option>
-                                    <option value="reservado">⏳ Reservado</option>
-                                    <option value="vendido">🔴 Vendido</option>
-                                    <option value="alugado">🔑 Alugado</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-row two-columns">
-                            <div class="form-group">
-                                <label for="imovel-area">Área (m²) *</label>
-                                <input type="number" id="imovel-area" min="10" placeholder="80" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="imovel-preco-modo">Exibição de preço *</label>
-                                <select id="imovel-preco-modo" required>
-                                    <option value="normal">💰 Preço normal</option>
-                                    <option value="lancamento">🚀 Lançamento</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-row two-columns" id="preco-normal-wrap">
-                            <div class="form-group">
-                                <label for="imovel-preco">Preço (R$) *</label>
-                                <input type="text" id="imovel-preco" placeholder="850.000" required>
-                                <small>Para “Lançamento”, o site mostra o selo no lugar do preço</small>
-                            </div>
-                        </div>
-                        <div id="lancamento-fields" style="display:none;">
-                            <div style="padding:.55rem .9rem;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.18);border-radius:var(--radius-sm);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:#c084f5;">
-                                <i class="fas fa-rocket"></i> Lançamento — valores e condições (opcional)
-                            </div>
-                            <div class="form-row three-columns">
-                                <div class="form-group">
-                                    <label for="imovel-lanc-apartir">A partir de (R$)</label>
-                                    <input type="text" id="imovel-lanc-apartir" placeholder="750.000">
-                                </div>
-                                <div class="form-group">
-                                    <label for="imovel-lanc-entrada">Entrada (R$)</label>
-                                    <input type="text" id="imovel-lanc-entrada" placeholder="150.000">
-                                </div>
-                                <div class="form-group">
-                                    <label for="imovel-lanc-parcelas">Parcelas</label>
-                                    <input type="text" id="imovel-lanc-parcelas" placeholder="Ex: 36x sem juros">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-row three-columns">
-                            <div class="form-group">
-                                <label for="imovel-vagas">Vagas</label>
-                                <input type="number" id="imovel-vagas" min="0" max="10" placeholder="0" value="0">
-                            </div>
-                            <div class="form-group">
-                                <label for="imovel-condominio">Condomínio (R$/mês)</label>
-                                <input type="number" id="imovel-condominio" min="0" placeholder="0" value="0">
-                            </div>
-                            <div class="form-group">
-                                <label for="imovel-iptu">IPTU (R$/mês)</label>
-                                <input type="number" id="imovel-iptu" min="0" placeholder="0" value="0">
-                            </div>
-                        </div>
+                <div class="editor-workspace">
+                    <div class="form-container editor-form-col">
+                        <form id="imovel-form" class="imovel-form" novalidate>
+                            <input type="hidden" id="imovel-id">
 
-                        <!-- CAMPOS EXCLUSIVOS DE TERRENO — ocultos por padrão -->
-                        <div id="terreno-fields" style="display:none;">
-                            <div style="padding:.55rem .9rem;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:var(--radius-sm);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--amber);">
-                                <i class="fas fa-drafting-compass"></i> Informações específicas do terreno (todos opcionais)
-                            </div>
-                            <div class="form-row three-columns">
-                                <div class="form-group">
-                                    <label for="imovel-frente">Frente / Testada (m)</label>
-                                    <input type="number" id="imovel-frente" min="0" step="0.1" placeholder="Ex: 15">
+                            <!-- 1. IDENTIDADE DO ANÚNCIO -->
+                            <div class="editor-card">
+                                <div class="editor-card-head">
+                                    <span class="editor-step-num">1</span>
+                                    <div>
+                                        <h3>Identidade do Anúncio</h3>
+                                        <p>Título, legenda curta do card, descrição completa e selos personalizáveis.</p>
+                                    </div>
                                 </div>
-                                <div class="form-group">
-                                    <label for="imovel-zoneamento">Zoneamento</label>
-                                    <select id="imovel-zoneamento">
-                                        <option value="">Não especificado</option>
-                                        <option value="Residencial">Residencial</option>
-                                        <option value="Comercial">Comercial</option>
-                                        <option value="Misto">Misto</option>
-                                        <option value="Rural">Rural</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="imovel-topografia">Topografia</label>
-                                    <select id="imovel-topografia">
-                                        <option value="">Não especificado</option>
-                                        <option value="Plano">Plano</option>
-                                        <option value="Aclive">Aclive</option>
-                                        <option value="Declive">Declive</option>
-                                        <option value="Irregular">Irregular</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-row two-columns">
-                                <div class="form-group">
-                                    <label for="imovel-localidade">Localidade / Referência</label>
-                                    <input type="text" id="imovel-localidade" placeholder="Ex: Próximo à praia, dentro de condomínio...">
-                                    <small>Ponto de referência ou sub-localização no bairro</small>
-                                </div>
-                                <div class="form-group">
-                                    <label for="imovel-preco-tipo">Tipo de preço</label>
-                                    <select id="imovel-preco-tipo">
-                                        <option value="total">Preço total do terreno</option>
-                                        <option value="por_m2">Preço por m²</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-row two-columns">
-                                <div class="form-group">
-                                    <label for="imovel-iptu-terreno">IPTU anual (R$)</label>
-                                    <input type="number" id="imovel-iptu-terreno" min="0" placeholder="0" value="0">
-                                    <small>IPTU anual total do terreno</small>
-                                </div>
-                            </div>
-                        </div>
 
-                        <!-- ANÚNCIO FLUTUANTE -->
-                        <div style="padding:.55rem .9rem;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.12);border-radius:var(--radius-sm);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--accent);">
-                            <i class="fas fa-bullhorn"></i> Configuração de Anúncio Flutuante — aparece no carrossel da página inicial
-                        </div>
-                        <div class="form-row two-columns">
-                            <div class="form-group">
-                                <label for="imovel-anuncio-ativo">Exibir como anúncio flutuante?</label>
-                                <select id="imovel-anuncio-ativo">
-                                    <option value="false">Não exibir</option>
-                                    <option value="true">✅ Sim — exibir no carrossel</option>
-                                </select>
-                                <small>Se nenhum imóvel tiver anúncio ativo, o site usará os mais recentes como fallback</small>
-                            </div>
-                            <div class="form-group" id="anuncio-duracao-wrap" style="display:none;">
-                                <label for="imovel-anuncio-duracao">Duração do anúncio</label>
-                                <select id="imovel-anuncio-duracao">
-                                    <option value="7">7 dias</option>
-                                    <option value="14">14 dias</option>
-                                    <option value="30">30 dias (recomendado)</option>
-                                    <option value="60">60 dias</option>
-                                    <option value="0">Sem prazo (permanente)</option>
-                                </select>
-                                <small id="anuncio-expiracao-preview" style="color:var(--amber);"></small>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="imovel-descricao">Descrição *</label>
-                                <textarea id="imovel-descricao" rows="4" placeholder="Descreva o imóvel..." required></textarea>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="imovel-imagem">URL da Imagem Principal *</label>
-                                <input type="url" id="imovel-imagem" placeholder="https://exemplo.com/imagem.jpg" required>
-                                <small>Foto principal que aparece na listagem</small>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Fotos Adicionais <small style="font-weight:400;color:var(--text-muted)">(adicione quantas quiser)</small></label>
-                                <div class="fotos-inputs" id="fotos-inputs-container">
-                                    <input type="url" class="foto-input" placeholder="Foto 1 — URL">
-                                    <input type="url" class="foto-input" placeholder="Foto 2 — URL">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="imovel-titulo">Título principal *</label>
+                                        <input type="text" id="imovel-titulo" placeholder="Ex: Cobertura Duplex com Vista Mar em Ipanema" required>
+                                    </div>
                                 </div>
-                                <div style="display:flex;gap:.5rem;margin-top:.5rem;">
-                                    <button type="button" onclick="addFotoInput()" class="btn-add-foto">
-                                        <i class="fas fa-plus"></i> Adicionar Foto
-                                    </button>
-                                    <button type="button" onclick="removeFotoInput()" class="btn-remove-foto" id="btn-remove-foto" style="display:none;">
-                                        <i class="fas fa-minus"></i> Remover Última
-                                    </button>
-                                </div>
-                                <small>URLs das fotos que aparecem na galeria do modal</small>
-                            </div>
-                        </div>
 
-                        <!-- VÍDEOS ILIMITADOS -->
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Vídeos do Imóvel <small style="font-weight:400;color:var(--text-muted)">(opcional — adicione quantos quiser)</small></label>
-                                <div class="fotos-inputs" id="videos-inputs-container">
-                                    <input type="url" class="video-input" placeholder="Vídeo 1 — URL do YouTube (watch, shorts ou youtu.be)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="imovel-legenda">Legenda / Resumo curto <small class="opt-tag">opcional — aparece no card</small></label>
+                                        <input type="text" id="imovel-legenda" placeholder="Ex: Reformada, sol da manhã, 3 suítes e área gourmet privativa a 2 quadras da praia.">
+                                        <small>Se deixar vazio, o card exibe o início da descrição completa.</small>
+                                    </div>
                                 </div>
-                                <div style="display:flex;gap:.5rem;margin-top:.5rem;flex-wrap:wrap;">
-                                    <button type="button" onclick="addVideoInput()" class="btn-add-foto">
-                                        <i class="fas fa-plus"></i> Adicionar Vídeo
-                                    </button>
-                                    <button type="button" onclick="removeVideoInput()" class="btn-remove-foto" id="btn-remove-video" style="display:none;">
-                                        <i class="fas fa-minus"></i> Remover Último
-                                    </button>
-                                </div>
-                                <small>Links do YouTube aparecem como mídia na galeria do imóvel.</small>
-                            </div>
-                        </div>
 
-                        <div class="form-actions">
-                            <button type="button" onclick="showSection('imoveis')" class="btn-secondary">
-                                <i class="fas fa-times"></i> Cancelar
-                            </button>
-                            <button type="submit" class="btn-primary">
-                                <i class="fas fa-save"></i><span id="btn-submit-text">Salvar Imóvel</span>
-                            </button>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="imovel-descricao">Descrição completa <small class="opt-tag">aceita parágrafos e listas</small></label>
+                                        <textarea id="imovel-descricao" rows="5" placeholder="Descreva os ambientes, acabamentos, lazer do condomínio, localização e condições de negociação..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Selos / Badges <small class="opt-tag">opcional — clique ou digite um selo livre</small></label>
+                                        <div class="chip-suggestions" id="selos-suggestions">
+                                            <button type="button" class="chip-sug-btn" data-selo="Lançamento">Lançamento</button>
+                                            <button type="button" class="chip-sug-btn" data-selo="Exclusivo">Exclusivo</button>
+                                            <button type="button" class="chip-sug-btn" data-selo="Pronto para morar">Pronto para morar</button>
+                                            <button type="button" class="chip-sug-btn" data-selo="Oportunidade">Oportunidade</button>
+                                            <button type="button" class="chip-sug-btn" data-selo="Vista Mar">Vista Mar</button>
+                                            <button type="button" class="chip-sug-btn" data-selo="Aceita Permuta">Aceita Permuta</button>
+                                        </div>
+                                        <div class="chip-input-row">
+                                            <input type="text" id="imovel-selo-custom" placeholder="Digite qualquer selo personalizado e pressione Enter...">
+                                            <button type="button" class="btn-secondary btn-chip-add" onclick="addCustomSelo()"><i class="fas fa-plus"></i> Adicionar</button>
+                                        </div>
+                                        <div class="chip-selected-list" id="selos-selected-list"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. PREÇO & NEGOCIAÇÃO -->
+                            <div class="editor-card">
+                                <div class="editor-card-head">
+                                    <span class="editor-step-num">2</span>
+                                    <div>
+                                        <h3>Preço &amp; Negociação</h3>
+                                        <p>Use valor em R$, texto livre (ex: "A partir de...", "Sob consulta") ou modo Lançamento.</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-row two-columns">
+                                    <div class="form-group">
+                                        <label for="imovel-preco-modo">Formato do preço</label>
+                                        <select id="imovel-preco-modo">
+                                            <option value="normal">Valor em R$ (automático)</option>
+                                            <option value="livre">Texto livre (ex: A partir de / Sob consulta)</option>
+                                            <option value="lancamento">Lançamento (condições especiais)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="imovel-previsao-entrega">Previsão de entrega / Fase <small class="opt-tag">opcional</small></label>
+                                        <input type="text" id="imovel-previsao-entrega" placeholder="Ex: Pronto para morar, Dez/2027, Em obras...">
+                                    </div>
+                                </div>
+
+                                <div class="form-row two-columns" id="preco-normal-wrap">
+                                    <div class="form-group">
+                                        <label for="imovel-preco">Preço (R$) <small class="opt-tag">opcional — vazio exibe "Sob consulta"</small></label>
+                                        <input type="text" id="imovel-preco" placeholder="Ex: 850.000">
+                                    </div>
+                                    <div class="form-group" id="preco-tipo-wrap" style="display:none;">
+                                        <label for="imovel-preco-tipo">Tipo de preço (Terreno)</label>
+                                        <select id="imovel-preco-tipo">
+                                            <option value="total">Preço total do terreno</option>
+                                            <option value="por_m2">Preço por m²</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row two-columns" id="preco-livre-wrap" style="display:none;">
+                                    <div class="form-group">
+                                        <label for="imovel-preco-texto">Texto de preço livre</label>
+                                        <input type="text" id="imovel-preco-texto" placeholder="Ex: A partir de R$ 890.000 · Aceita permuta">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="imovel-preco-ref">Valor numérico de referência (opcional)</label>
+                                        <input type="text" id="imovel-preco-ref" placeholder="Ex: 890.000 (para ordenar/filtrar)">
+                                        <small>Ajuda nos filtros de faixa de preço sem mudar o texto exibido.</small>
+                                    </div>
+                                </div>
+
+                                <div id="lancamento-fields" style="display:none;">
+                                    <div class="form-row three-columns">
+                                        <div class="form-group">
+                                            <label for="imovel-lanc-apartir">A partir de (R$)</label>
+                                            <input type="text" id="imovel-lanc-apartir" placeholder="750.000">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-lanc-entrada">Entrada (R$)</label>
+                                            <input type="text" id="imovel-lanc-entrada" placeholder="150.000">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-lanc-parcelas">Parcelas / Condições</label>
+                                            <input type="text" id="imovel-lanc-parcelas" placeholder="Ex: 36x direto com a construtora">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. LOCALIZAÇÃO -->
+                            <div class="editor-card">
+                                <div class="editor-card-head">
+                                    <span class="editor-step-num">3</span>
+                                    <div>
+                                        <h3>Localização</h3>
+                                        <p>Escolha um bairro existente ou digite qualquer bairro novo livremente.</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-row two-columns">
+                                    <div class="form-group">
+                                        <label for="imovel-bairro">Bairro *</label>
+                                        <input type="text" id="imovel-bairro" list="bairros-datalist" placeholder="Selecione ou digite qualquer bairro..." required autocomplete="off">
+                                        <datalist id="bairros-datalist">
+                                            <option value="Ipanema"></option>
+                                            <option value="Leblon"></option>
+                                            <option value="Copacabana"></option>
+                                            <option value="Botafogo"></option>
+                                            <option value="Flamengo"></option>
+                                            <option value="Lagoa"></option>
+                                            <option value="Jardim Botânico"></option>
+                                            <option value="Gávea"></option>
+                                            <option value="Barra da Tijuca"></option>
+                                            <option value="Barra Olímpica"></option>
+                                            <option value="Recreio dos Bandeirantes"></option>
+                                            <option value="Jacarepaguá"></option>
+                                            <option value="Vargem Grande"></option>
+                                            <option value="Vargem Pequena"></option>
+                                            <option value="Pedra de Guaratiba"></option>
+                                            <option value="Grumari"></option>
+                                            <option value="Camorim"></option>
+                                            <option value="Taquara"></option>
+                                            <option value="Curicica"></option>
+                                        </datalist>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="imovel-localidade">Referência / Sub-localização <small class="opt-tag">opcional</small></label>
+                                        <input type="text" id="imovel-localidade" placeholder="Ex: Posto 9, Condomínio Península, 200m do metrô...">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. FICHA TÉCNICA & DIFERENCIAIS -->
+                            <div class="editor-card">
+                                <div class="editor-card-head">
+                                    <span class="editor-step-num">4</span>
+                                    <div>
+                                        <h3>Ficha Técnica &amp; Diferenciais</h3>
+                                        <p>Todos os campos numéricos são opcionais — o site exibe apenas o que você preencher.</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-row three-columns">
+                                    <div class="form-group">
+                                        <label for="imovel-tipo">Tipo do Imóvel</label>
+                                        <select id="imovel-tipo">
+                                            <option value="Apartamento">Apartamento</option>
+                                            <option value="Casa">Casa</option>
+                                            <option value="Cobertura">Cobertura</option>
+                                            <option value="Comercial">Comercial</option>
+                                            <option value="Terreno">Terreno</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="imovel-area">Área total (m²)</label>
+                                        <input type="number" id="imovel-area" min="0" placeholder="Ex: 110">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="imovel-area-privativa">Área privativa (m²)</label>
+                                        <input type="number" id="imovel-area-privativa" min="0" placeholder="Opcional">
+                                    </div>
+                                </div>
+
+                                <div id="imovel-specs-residencial">
+                                    <div class="form-row four-columns">
+                                        <div class="form-group">
+                                            <label for="imovel-quartos">Quartos</label>
+                                            <input type="number" id="imovel-quartos" min="0" max="20" placeholder="0">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-suites">Suítes</label>
+                                            <input type="number" id="imovel-suites" min="0" max="20" placeholder="0">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-banheiros">Banheiros</label>
+                                            <input type="number" id="imovel-banheiros" min="0" max="25" placeholder="0">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-vagas">Vagas</label>
+                                            <input type="number" id="imovel-vagas" min="0" max="20" placeholder="0">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row four-columns">
+                                        <div class="form-group">
+                                            <label for="imovel-condominio">Condomínio (R$/mês)</label>
+                                            <input type="number" id="imovel-condominio" min="0" placeholder="0">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-iptu">IPTU (R$/mês)</label>
+                                            <input type="number" id="imovel-iptu" min="0" placeholder="0">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-andar">Andar</label>
+                                            <input type="number" id="imovel-andar" min="0" max="100" placeholder="Ex: 8">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-total-andares">Total andares</label>
+                                            <input type="number" id="imovel-total-andares" min="0" max="100" placeholder="Ex: 20">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-row three-columns">
+                                        <div class="form-group">
+                                            <label for="imovel-sol">Posição solar</label>
+                                            <select id="imovel-sol">
+                                                <option value="">Não informado</option>
+                                                <option value="manha">Sol da manhã</option>
+                                                <option value="tarde">Sol da tarde</option>
+                                                <option value="manha-tarde">Sol manhã e tarde</option>
+                                                <option value="noite">Sem sol direto</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-posicao">Posição</label>
+                                            <select id="imovel-posicao">
+                                                <option value="">Não informado</option>
+                                                <option value="frente">Frente</option>
+                                                <option value="fundos">Fundos</option>
+                                                <option value="lateral">Lateral</option>
+                                                <option value="esquina">Esquina</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-mobiliado">Mobiliado</label>
+                                            <select id="imovel-mobiliado">
+                                                <option value="">Não informado</option>
+                                                <option value="nao">Não mobiliado</option>
+                                                <option value="semi">Semi-mobiliado</option>
+                                                <option value="sim">Mobiliado</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- CAMPOS ESPECÍFICOS DE TERRENO -->
+                                <div id="terreno-fields" style="display:none;">
+                                    <div class="terreno-banner-info">
+                                        <i class="fas fa-drafting-compass"></i> Campos específicos de Terreno (opcionais)
+                                    </div>
+                                    <div class="form-row four-columns">
+                                        <div class="form-group">
+                                            <label for="imovel-frente">Frente / Testada (m)</label>
+                                            <input type="number" id="imovel-frente" min="0" step="0.1" placeholder="Ex: 15">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-zoneamento">Zoneamento</label>
+                                            <select id="imovel-zoneamento">
+                                                <option value="">Não especificado</option>
+                                                <option value="Residencial">Residencial</option>
+                                                <option value="Comercial">Comercial</option>
+                                                <option value="Misto">Misto</option>
+                                                <option value="Rural">Rural</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-topografia">Topografia</label>
+                                            <select id="imovel-topografia">
+                                                <option value="">Não especificado</option>
+                                                <option value="Plano">Plano</option>
+                                                <option value="Aclive">Aclive</option>
+                                                <option value="Declive">Declive</option>
+                                                <option value="Irregular">Irregular</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="imovel-iptu-terreno">IPTU anual (R$)</label>
+                                            <input type="number" id="imovel-iptu-terreno" min="0" placeholder="0">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- DIFERENCIAIS / TAGS CUSTOMIZÁVEIS -->
+                                <div class="form-row" style="margin-top:.5rem;">
+                                    <div class="form-group">
+                                        <label>Diferenciais do Imóvel <small class="opt-tag">opcional — clique ou crie tags livres</small></label>
+                                        <div class="chip-suggestions" id="diferenciais-suggestions">
+                                            <button type="button" class="chip-sug-btn" data-feat="Vista Mar">Vista Mar</button>
+                                            <button type="button" class="chip-sug-btn" data-feat="Varanda Gourmet">Varanda Gourmet</button>
+                                            <button type="button" class="chip-sug-btn" data-feat="Portaria 24h">Portaria 24h</button>
+                                            <button type="button" class="chip-sug-btn" data-feat="Piscina">Piscina</button>
+                                            <button type="button" class="chip-sug-btn" data-feat="Academia">Academia</button>
+                                            <button type="button" class="chip-sug-btn" data-feat="Reformado">Reformado</button>
+                                            <button type="button" class="chip-sug-btn" data-feat="Perto da Praia">Perto da Praia</button>
+                                            <button type="button" class="chip-sug-btn" data-feat="Perto do Metrô">Perto do Metrô</button>
+                                            <button type="button" class="chip-sug-btn" data-feat="Pet Friendly">Pet Friendly</button>
+                                            <button type="button" class="chip-sug-btn" data-feat="Área de Lazer Completa">Lazer Completo</button>
+                                        </div>
+                                        <div class="chip-input-row">
+                                            <input type="text" id="imovel-feat-custom" placeholder="Digite qualquer diferencial e pressione Enter...">
+                                            <button type="button" class="btn-secondary btn-chip-add" onclick="addCustomFeature()"><i class="fas fa-plus"></i> Adicionar</button>
+                                        </div>
+                                        <div class="chip-selected-list" id="diferenciais-selected-list"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 5. MÍDIAS (FOTOS + VÍDEOS COM VALIDAÇÃO) -->
+                            <div class="editor-card">
+                                <div class="editor-card-head">
+                                    <span class="editor-step-num">5</span>
+                                    <div>
+                                        <h3>Mídias (Fotos &amp; Vídeos)</h3>
+                                        <p>Defina a foto de capa em 1 clique, reordene a galeria e valide links de vídeo automaticamente.</p>
+                                    </div>
+                                </div>
+
+                                <input type="hidden" id="imovel-imagem">
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="new-photo-url">Adicionar foto(s) por URL <small class="opt-tag">cole 1 link ou vários (1 por linha)</small></label>
+                                        <div class="media-add-row">
+                                            <textarea id="new-photo-url" rows="2" placeholder="https://exemplo.com/foto1.jpg&#10;https://exemplo.com/foto2.jpg"></textarea>
+                                            <button type="button" class="btn-secondary" onclick="addPhotosFromInput()" style="align-self:stretch;white-space:nowrap;">
+                                                <i class="fas fa-plus"></i> Adicionar foto(s)
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="media-photos-list" class="media-photos-grid"></div>
+
+                                <div class="form-row" style="margin-top:1.1rem;">
+                                    <div class="form-group">
+                                        <label>Vídeos do Imóvel <small class="opt-tag">YouTube, Vimeo, Dailymotion ou .mp4/.webm</small></label>
+                                        <div class="fotos-inputs" id="videos-inputs-container"></div>
+                                        <div style="display:flex;gap:.5rem;margin-top:.55rem;flex-wrap:wrap;">
+                                            <button type="button" onclick="addVideoInput()" class="btn-add-foto">
+                                                <i class="fas fa-plus"></i> Adicionar Vídeo
+                                            </button>
+                                        </div>
+                                        <small>Links comuns do YouTube (watch, shorts, youtu.be) são convertidos automaticamente para embed.</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 6. PUBLICAÇÃO & CTA -->
+                            <div class="editor-card">
+                                <div class="editor-card-head">
+                                    <span class="editor-step-num">6</span>
+                                    <div>
+                                        <h3>Publicação &amp; Chamada (CTA)</h3>
+                                        <p>Controle status, destaque na Home, anúncio flutuante e texto do botão do WhatsApp.</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-row two-columns">
+                                    <div class="form-group">
+                                        <label for="imovel-status">Status de exibição</label>
+                                        <select id="imovel-status">
+                                            <option value="disponivel">Disponível</option>
+                                            <option value="reservado">Reservado</option>
+                                            <option value="vendido">Vendido</option>
+                                            <option value="alugado">Alugado</option>
+                                            <option value="oculto">Oculto (rascunho / fora do site)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="imovel-cta-texto">Texto do botão WhatsApp <small class="opt-tag">opcional</small></label>
+                                        <input type="text" id="imovel-cta-texto" placeholder="Ex: Receber tabela e plantas no WhatsApp">
+                                        <small>Se vazio, usa padrão inteligente conforme o imóvel.</small>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <label class="editor-toggle-row" for="imovel-destaque-check">
+                                        <div>
+                                            <strong>Exibir na Vitrine de Destaques da Home</strong>
+                                            <small>Você pode destacar quantos imóveis quiser simultaneamente.</small>
+                                        </div>
+                                        <input type="checkbox" id="imovel-destaque-check">
+                                    </label>
+                                </div>
+
+                                <div class="form-row two-columns" style="margin-top:.75rem;">
+                                    <div class="form-group">
+                                        <label for="imovel-anuncio-ativo">Anúncio flutuante na Home</label>
+                                        <select id="imovel-anuncio-ativo">
+                                            <option value="false">Não exibir</option>
+                                            <option value="true">Sim — exibir no card flutuante</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group" id="anuncio-duracao-wrap" style="display:none;">
+                                        <label for="imovel-anuncio-duracao">Duração do anúncio</label>
+                                        <select id="imovel-anuncio-duracao">
+                                            <option value="7">7 dias</option>
+                                            <option value="14">14 dias</option>
+                                            <option value="30">30 dias (recomendado)</option>
+                                            <option value="60">60 dias</option>
+                                            <option value="0">Sem prazo (permanente)</option>
+                                        </select>
+                                        <small id="anuncio-expiracao-preview" style="color:var(--amber);"></small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions editor-sticky-actions">
+                                <span id="dirty-indicator" class="dirty-indicator" style="display:none;">
+                                    <i class="fas fa-circle"></i> Alterações não salvas
+                                </span>
+                                <div style="display:flex;gap:.75rem;margin-left:auto;flex-wrap:wrap;">
+                                    <button type="button" onclick="cancelImovelEdit()" class="btn-secondary">
+                                        <i class="fas fa-times"></i> Cancelar
+                                    </button>
+                                    <button type="submit" class="btn-primary" id="btn-save-imovel">
+                                        <i class="fas fa-save"></i><span id="btn-submit-text">Salvar Imóvel</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- LIVE PREVIEW STICKY + SCORE DE QUALIDADE -->
+                    <aside class="editor-preview-col" aria-label="Prévia em tempo real do card do imóvel">
+                        <div class="live-preview-sticky">
+                            <div class="editor-quality-box" id="editor-quality-box"></div>
+                            <div class="live-preview-header">
+                                <i class="fas fa-eye"></i>
+                                <span>Prévia ao vivo do card</span>
+                                <kbd class="qs-kbd" style="margin-left:auto;">Ctrl+S salva</kbd>
+                            </div>
+                            <div id="imovel-live-preview" class="live-preview-card"></div>
+                            <p class="live-preview-note">Assim o visitante verá este imóvel no catálogo e na vitrine da Home.</p>
                         </div>
-                    </form>
+                    </aside>
                 </div>
             </section>
 
@@ -930,6 +1143,98 @@
         </div>
     </div>
 
+    <!-- Modal Edição Rápida (Quick Edit) -->
+    <div id="quick-edit-modal" class="modal-overlay" onclick="if(event.target===this) closeQuickEdit()">
+        <div class="modal-confirm quick-modal-box">
+            <div class="qm-head">
+                <div>
+                    <h3 id="qe-title">Edição Rápida</h3>
+                    <p id="qe-sub" style="margin:0;font-size:.78rem;color:var(--text-secondary);">Altere preço, status ou destaque em segundos.</p>
+                </div>
+                <button type="button" class="qm-close" onclick="closeQuickEdit()" aria-label="Fechar">&times;</button>
+            </div>
+            <form id="quick-edit-form" class="qm-form">
+                <input type="hidden" id="qe-id">
+                <div class="form-group">
+                    <label for="qe-status">Status</label>
+                    <select id="qe-status">
+                        <option value="disponivel">Disponível</option>
+                        <option value="reservado">Reservado</option>
+                        <option value="vendido">Vendido</option>
+                        <option value="alugado">Alugado</option>
+                        <option value="oculto">Oculto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="qe-preco-modo">Formato de preço</label>
+                    <select id="qe-preco-modo" onchange="syncQuickEditPriceMode()">
+                        <option value="normal">Valor em R$</option>
+                        <option value="livre">Texto livre</option>
+                        <option value="lancamento">Lançamento</option>
+                    </select>
+                </div>
+                <div class="form-group" id="qe-preco-num-wrap">
+                    <label for="qe-preco">Preço (R$)</label>
+                    <input type="text" id="qe-preco" placeholder="Deixe vazio para Sob consulta">
+                </div>
+                <div class="form-group" id="qe-preco-txt-wrap" style="display:none;">
+                    <label for="qe-preco-texto">Texto do preço</label>
+                    <input type="text" id="qe-preco-texto" placeholder="Ex: A partir de R$ 890.000">
+                </div>
+                <label class="editor-toggle-row" for="qe-destaque" style="margin:.25rem 0;">
+                    <div>
+                        <strong>Destacar na Home</strong>
+                        <small>Aparece na Vitrine da página inicial</small>
+                    </div>
+                    <input type="checkbox" id="qe-destaque">
+                </label>
+                <div class="modal-actions" style="justify-content:flex-end;margin-top:.6rem;">
+                    <button type="button" onclick="closeQuickEdit()" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary" id="qe-save-btn"><i class="fas fa-save"></i> Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Kit de Divulgação (Copy WhatsApp + Instagram + Link) -->
+    <div id="marketing-kit-modal" class="modal-overlay" onclick="if(event.target===this) closeMarketingKit()">
+        <div class="modal-confirm quick-modal-box" style="max-width:560px;">
+            <div class="qm-head">
+                <div>
+                    <h3>Kit de Divulgação</h3>
+                    <p id="mk-sub" style="margin:0;font-size:.78rem;color:var(--text-secondary);">Copies prontas para enviar ao cliente ou postar no Instagram.</p>
+                </div>
+                <button type="button" class="qm-close" onclick="closeMarketingKit()" aria-label="Fechar">&times;</button>
+            </div>
+            <div class="mk-body">
+                <div class="mk-block">
+                    <div class="mk-block-head">
+                        <span><i class="fab fa-whatsapp" style="color:#25d366;"></i> Mensagem para WhatsApp</span>
+                        <div style="display:flex;gap:.4rem;">
+                            <button type="button" class="btn-secondary mk-copy-btn" onclick="copyMkText('mk-wa-text')"><i class="fas fa-copy"></i> Copiar</button>
+                            <a id="mk-wa-open" href="#" target="_blank" rel="noopener" class="btn-primary mk-copy-btn" style="text-decoration:none;background:#16a34a;"><i class="fab fa-whatsapp"></i> Enviar</a>
+                        </div>
+                    </div>
+                    <textarea id="mk-wa-text" rows="5" readonly></textarea>
+                </div>
+                <div class="mk-block">
+                    <div class="mk-block-head">
+                        <span><i class="fab fa-instagram" style="color:#e1306c;"></i> Legenda para Instagram / Reels</span>
+                        <button type="button" class="btn-secondary mk-copy-btn" onclick="copyMkText('mk-ig-text')"><i class="fas fa-copy"></i> Copiar</button>
+                    </div>
+                    <textarea id="mk-ig-text" rows="6" readonly></textarea>
+                </div>
+                <div class="mk-block">
+                    <div class="mk-block-head">
+                        <span><i class="fas fa-link" style="color:var(--accent);"></i> Link direto do imóvel</span>
+                        <button type="button" class="btn-secondary mk-copy-btn" onclick="copyMkText('mk-link-text')"><i class="fas fa-copy"></i> Copiar link</button>
+                    </div>
+                    <input type="text" id="mk-link-text" readonly>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Confirmação -->
     <div id="delete-modal" class="modal-overlay">
         <div class="modal-confirm">
@@ -1033,13 +1338,15 @@
             msgDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando e-mail de redefinição de senha...';
         }
 
+        firebase.auth().languageCode = 'pt';
         firebase.auth().sendPasswordResetEmail(email)
             .then(() => {
                 if (msgDiv) {
+                    const safeEmail = email.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
                     msgDiv.style.background = 'rgba(16, 185, 129, 0.15)';
                     msgDiv.style.border = '1px solid rgba(16, 185, 129, 0.4)';
                     msgDiv.style.color = '#6ee7b7';
-                    msgDiv.innerHTML = '<i class="fas fa-check-circle"></i> <b>Link enviado com sucesso!</b><br>Verifique a caixa de entrada e spam do e-mail <b>' + email + '</b> para redefinir sua senha.';
+                    msgDiv.innerHTML = '<i class="fas fa-check-circle"></i> <b>Solicitação enviada!</b><br>Se o e-mail <b>' + safeEmail + '</b> estiver cadastrado no painel, você receberá um link de redefinição em instantes.<br><small style="opacity:.85;">Dica: procure por <b>corretor-imoveis-3dab8</b> na caixa de entrada, Spam ou Promoções.</small>';
                 }
             })
             .catch(err => {
@@ -1062,7 +1369,8 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-check-compat.js"></script>
+    <script src="config.js?v=2"></script>
     <script src="firebase-config.js"></script>
-    <script src="admin.js"></script>
+    <script src="admin.js?v=5"></script>
 </body>
 </html>

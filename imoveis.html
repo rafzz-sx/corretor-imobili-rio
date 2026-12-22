@@ -1,20 +1,24 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Imóveis à Venda no Rio de Janeiro</title>
+    <title>Imóveis à Venda no Rio de Janeiro | Leandro Bomfim</title>
     <link rel="canonical" href="https://leandrobomfim.com.br/imoveis.html">
-    <meta name="description" content="Veja todos os imóveis disponíveis em Ipanema, Leblon, Barra da Tijuca, Recreio e mais. Filtre por bairro, quartos e faixa de preço.">
-    <meta name="keywords" content="imóveis à venda Rio de Janeiro, apartamento Ipanema, apartamento Leblon, corretor RJ">
+    <meta name="description" content="Explore imóveis de alto padrão à venda em Ipanema, Leblon, Barra da Tijuca, Recreio e Zona Oeste. Filtre por região, bairro, quartos e faixa de preço.">
+    <meta name="keywords" content="imóveis à venda Rio de Janeiro, apartamento Ipanema, apartamento Leblon, Barra da Tijuca, Recreio, corretor RJ">
     <meta name="author" content="Leandro Bomfim">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Leandro Bomfim Imóveis">
     <meta property="og:title" content="Imóveis à Venda no Rio de Janeiro | Leandro Bomfim">
-    <meta property="og:description" content="Veja todos os imóveis disponíveis em Ipanema, Leblon, Barra da Tijuca, Recreio e mais.">
+    <meta property="og:description" content="Veja apartamentos, casas, coberturas e terrenos selecionados na Zona Sul, Barra da Tijuca e Recreio.">
     <meta property="og:image" content="https://files.catbox.moe/nqdyup.png">
     <meta property="og:url" content="https://leandrobomfim.com.br/imoveis.html">
     <meta property="og:locale" content="pt_BR">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Imóveis à Venda no RJ | Leandro Bomfim">
+    <meta name="twitter:description" content="Curadoria de imóveis de alto padrão na Zona Sul, Barra da Tijuca e Recreio.">
+    <meta name="twitter:image" content="https://files.catbox.moe/nqdyup.png">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233b82f6'/><text y='.9em' font-size='60' font-weight='900' font-family='Arial' fill='white' x='50%' text-anchor='middle' dominant-baseline='auto' dy='0.1em'>LB</text></svg>">
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233b82f6'/><text y='.9em' font-size='60' font-weight='900' font-family='Arial' fill='white' x='50%' text-anchor='middle' dominant-baseline='auto' dy='0.1em'>LB</text></svg>">
     <link rel="manifest" href="manifest.json">
@@ -27,338 +31,375 @@
     <meta name="apple-mobile-web-app-title" content="LB Imóveis">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=8">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-    /* ══ HERO ══ */
+    /* ══ HERO COMPACTO ══ */
     .imoveis-hero {
         text-align: center;
-        padding: 2.5rem 0 1.8rem;
+        padding: 1.4rem 0 1.2rem;
     }
     .imoveis-hero h1 {
         font-family: var(--font-title);
-        font-size: clamp(1.8rem,5vw,3rem);
+        font-size: clamp(1.8rem, 4.6vw, 2.75rem);
         font-weight: 700;
-        background: linear-gradient(135deg,#fff 30%,var(--primary));
-        -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-        margin-bottom:.5rem;
+        background: linear-gradient(135deg, #f5f2eb 25%, #dfc592);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: .4rem;
     }
-    .imoveis-hero p { color:var(--text-muted);font-size:.95rem;max-width:460px;margin:0 auto .1rem; }
+    .imoveis-hero p {
+        color: var(--text-muted);
+        font-size: .92rem;
+        max-width: 520px;
+        margin: 0 auto;
+    }
 
     /* ══ BUSCA TOP ══ */
     .imoveis-search-wrap {
-        position:relative;max-width:520px;margin:1.2rem auto 0;
+        position: relative;
+        max-width: 540px;
+        margin: .95rem auto 0;
     }
     .imoveis-search-wrap i {
-        position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);
-        color:var(--text-muted);font-size:.9rem;pointer-events:none;
+        position: absolute;
+        left: 1.1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: .88rem;
+        pointer-events: none;
     }
     #busca-texto-top {
-        width:100%;padding:.85rem 1.1rem .85rem 2.8rem;
-        background:rgba(255,255,255,.06);border:1px solid var(--border-medium);
-        border-radius:var(--radius-full);color:#fff;font-size:.92rem;font-family:var(--font-body);
-        transition:border-color .2s,box-shadow .2s;
+        width: 100%;
+        padding: .78rem 1.1rem .78rem 2.75rem;
+        background: rgba(255, 255, 255, .05);
+        border: 1px solid var(--border-medium);
+        border-radius: var(--radius-full);
+        color: #fff;
+        font-size: .9rem;
+        font-family: var(--font-body);
+        transition: border-color .2s, box-shadow .2s;
     }
-    #busca-texto-top:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(52,152,219,.15);}
-    #busca-texto-top::placeholder{color:var(--text-muted);}
+    #busca-texto-top:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, .16);
+    }
+    #busca-texto-top::placeholder { color: var(--text-muted); }
 
-    /* ══ FILTROS SECTION ══ */
-    .filtros-section { margin: 1.8rem 0 1rem; }
+    /* ══ FILTROS SECTION COMPACTA ══ */
+    .filtros-section { margin: 1.1rem 0 1.1rem; }
 
     .filtros-label {
-        display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;
-        font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
-        color:rgba(255,255,255,.3);
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        margin-bottom: .7rem;
+        font-size: .68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        color: rgba(255, 255, 255, .36);
     }
-    .filtros-label::before,.filtros-label::after {
-        content:'';flex:1;height:1px;background:rgba(255,255,255,.06);
+    .filtros-label::before, .filtros-label::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, .07);
     }
 
-    /* ══ REGION CARDS ══ */
+    /* ══ GRID DE REGIÕES EQUILIBRADO (3 colunas ou 2 quando sem terrenos) ══ */
     .region-cards {
-        display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .85rem;
+        margin-bottom: .85rem;
     }
+    .region-cards.region-cards--two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .region-card {
-        position:relative;
-        background:rgba(15,18,26,.95);
-        border:1.5px solid rgba(255,255,255,.07);
-        border-radius:16px;padding:1.1rem 1.2rem;
-        cursor:pointer;overflow:hidden;min-height:108px;
-        display:flex;flex-direction:column;gap:.45rem;
-        transition:border-color .25s,box-shadow .25s,transform .2s;
-        user-select:none;
+        position: relative;
+        background: linear-gradient(155deg, rgba(16, 23, 38, .96), rgba(11, 16, 28, .98));
+        border: 1.5px solid rgba(255, 255, 255, .08);
+        border-radius: 16px;
+        padding: .95rem 1.05rem;
+        cursor: pointer;
+        overflow: hidden;
+        min-height: 98px;
+        display: flex;
+        flex-direction: column;
+        gap: .45rem;
+        transition: border-color .22s, box-shadow .22s, transform .2s;
+        user-select: none;
     }
-    .region-card::after {
-        content:'';position:absolute;inset:0;border-radius:14px;opacity:0;
-        transition:opacity .3s;pointer-events:none;
+    .region-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: 0.7;
+        pointer-events: none;
+        transition: opacity .25s;
     }
-    .region-card.zona-sul::after { background:linear-gradient(135deg,rgba(52,152,219,.1) 0%,transparent 65%); }
-    .region-card.barra-recreio::after { background:linear-gradient(135deg,rgba(155,89,182,.1) 0%,transparent 65%); }
-    .region-card:hover { transform:translateY(-2px); }
-    .region-card:hover::after,.region-card.active::after { opacity:1; }
-    .region-card.zona-sul:hover,.region-card.zona-sul.active {
-        border-color:rgba(52,152,219,.5);
-        box-shadow:0 0 0 1px rgba(52,152,219,.15),0 10px 30px rgba(0,0,0,.5);
+    .region-card.zona-sul::before {
+        background: radial-gradient(circle at 92% 18%, rgba(59, 130, 246, .16), transparent 58%);
     }
-    .region-card.barra-recreio:hover,.region-card.barra-recreio.active {
-        border-color:rgba(155,89,182,.5);
-        box-shadow:0 0 0 1px rgba(155,89,182,.15),0 10px 30px rgba(0,0,0,.5);
+    .region-card.barra-recreio::before {
+        background: radial-gradient(circle at 92% 18%, rgba(168, 85, 247, .16), transparent 58%);
     }
-    /* Imagem de fundo decorativa */
-    .rc-bg {
-        position:absolute;right:-8px;bottom:-8px;
-        width:88px;height:78px;object-fit:cover;
-        border-radius:10px;opacity:.1;filter:blur(1.5px);
-        pointer-events:none;transition:opacity .3s;
+    .region-card.terrenos-card-item::before {
+        background: radial-gradient(circle at 92% 18%, rgba(245, 158, 11, .16), transparent 58%);
     }
-    .region-card:hover .rc-bg,.region-card.active .rc-bg { opacity:.22; }
+    .region-card:hover { transform: translateY(-2px); }
+    .region-card:hover::before, .region-card.active::before { opacity: 1; }
+
+    .region-card.zona-sul:hover, .region-card.zona-sul.active {
+        border-color: rgba(59, 130, 246, .58);
+        box-shadow: 0 0 0 1px rgba(59, 130, 246, .18), 0 10px 28px rgba(0, 0, 0, .48);
+    }
+    .region-card.barra-recreio:hover, .region-card.barra-recreio.active {
+        border-color: rgba(168, 85, 247, .58);
+        box-shadow: 0 0 0 1px rgba(168, 85, 247, .18), 0 10px 28px rgba(0, 0, 0, .48);
+    }
+    .region-card.terrenos-card-item:hover, .region-card.terrenos-card-item.active {
+        border-color: rgba(245, 158, 11, .58);
+        box-shadow: 0 0 0 1px rgba(245, 158, 11, .18), 0 10px 28px rgba(0, 0, 0, .48);
+    }
 
     .rc-header {
-        display:flex;align-items:flex-start;justify-content:space-between;
-        gap:.5rem;position:relative;z-index:1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: .5rem;
+        position: relative;
+        z-index: 1;
     }
     .rc-icon {
-        width:34px;height:34px;border-radius:10px;
-        display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .9rem;
+        flex-shrink: 0;
     }
-    .zona-sul .rc-icon { background:rgba(52,152,219,.15);color:var(--primary); }
-    .barra-recreio .rc-icon { background:rgba(155,89,182,.15);color:#a855f7; }
+    .zona-sul .rc-icon { background: rgba(59, 130, 246, .16); color: #60a5fa; }
+    .barra-recreio .rc-icon { background: rgba(168, 85, 247, .16); color: #c084fc; }
+    .terrenos-card-item .rc-icon { background: rgba(245, 158, 11, .16); color: #fbbf24; }
 
     .rc-count {
-        display:flex;flex-direction:column;align-items:flex-end;gap:.02rem;
-        font-size:.68rem;color:rgba(255,255,255,.4);font-weight:600;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: .04rem;
+        font-size: .68rem;
+        color: rgba(255, 255, 255, .5);
+        font-weight: 600;
     }
     .rc-count-num {
-        font-size:1.4rem;font-weight:800;line-height:1;color:#fff;
-        font-family:var(--font-title);transition:color .2s;
+        font-size: 1.35rem;
+        font-weight: 800;
+        line-height: 1;
+        color: #fff;
+        font-family: var(--font-title);
+        transition: color .2s;
     }
-    .zona-sul.active .rc-count-num,.zona-sul:hover .rc-count-num { color:var(--primary); }
-    .barra-recreio.active .rc-count-num,.barra-recreio:hover .rc-count-num { color:#a855f7; }
+    .zona-sul.active .rc-count-num, .zona-sul:hover .rc-count-num { color: #60a5fa; }
+    .barra-recreio.active .rc-count-num, .barra-recreio:hover .rc-count-num { color: #c084fc; }
+    .terrenos-card-item.active .rc-count-num, .terrenos-card-item:hover .rc-count-num { color: #fbbf24; }
 
     .rc-title {
-        font-size:.92rem;font-weight:700;color:#fff;
-        position:relative;z-index:1;
+        font-size: .92rem;
+        font-weight: 700;
+        color: #fff;
+        position: relative;
+        z-index: 1;
     }
     .rc-bairros {
-        display:flex;flex-wrap:wrap;gap:.3rem;position:relative;z-index:1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .28rem;
+        position: relative;
+        z-index: 1;
     }
     .rc-chip {
-        font-size:.66rem;color:rgba(255,255,255,.45);
-        padding:.15rem .5rem;border-radius:99px;
-        border:1px solid rgba(255,255,255,.07);
-        background:rgba(255,255,255,.025);font-weight:500;
-        transition:all .2s;white-space:nowrap;cursor:pointer;
+        font-size: .66rem;
+        color: rgba(226, 232, 240, .62);
+        padding: .16rem .5rem;
+        border-radius: 99px;
+        border: 1px solid rgba(255, 255, 255, .09);
+        background: rgba(255, 255, 255, .03);
+        font-weight: 500;
+        transition: all .18s;
+        white-space: nowrap;
+        cursor: pointer;
     }
-    .rc-chip:hover { border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.75); }
-    .rc-chip.ativo {
-        font-weight:700;
-    }
+    .rc-chip:hover { border-color: rgba(255, 255, 255, .24); color: #fff; }
+    .rc-chip.ativo { font-weight: 700; }
+    .rc-chip.rc-chip-empty { display: none; }
     .zona-sul .rc-chip.ativo {
-        background:rgba(52,152,219,.18);border-color:rgba(52,152,219,.4);color:#60b3f0;
+        background: rgba(59, 130, 246, .2);
+        border-color: rgba(59, 130, 246, .48);
+        color: #93c5fd;
     }
     .barra-recreio .rc-chip.ativo {
-        background:rgba(168,85,247,.18);border-color:rgba(168,85,247,.4);color:#c084f5;
+        background: rgba(168, 85, 247, .2);
+        border-color: rgba(168, 85, 247, .48);
+        color: #d8b4fe;
+    }
+    .terrenos-card-item .rc-chip.ativo {
+        background: rgba(245, 158, 11, .2);
+        border-color: rgba(245, 158, 11, .48);
+        color: #fde68a;
     }
 
     /* ══ BAIRROS DIRETO ══ */
-    .bairros-direct-label {
-        display:flex;align-items:center;gap:.5rem;margin:.75rem 0 .55rem;
-        font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
-        color:rgba(255,255,255,.22);
-    }
-    .bairros-direct-label::before,.bairros-direct-label::after {
-        content:'';flex:1;height:1px;background:rgba(255,255,255,.05);
-    }
+    .bairros-direct-wrap { margin-bottom: .75rem; }
     .bairros-chips-row {
-        display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .38rem;
     }
     .bchip {
-        font-size:.76rem;color:rgba(255,255,255,.5);
-        padding:.3rem .8rem;border-radius:99px;
-        border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);
-        font-weight:500;transition:all .2s;cursor:pointer;
-        display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;
+        font-size: .75rem;
+        color: rgba(226, 232, 240, .68);
+        padding: .28rem .78rem;
+        border-radius: 99px;
+        border: 1px solid rgba(255, 255, 255, .09);
+        background: rgba(255, 255, 255, .035);
+        font-weight: 500;
+        transition: all .18s;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: .32rem;
+        white-space: nowrap;
     }
-    .bchip:hover { border-color:rgba(52,152,219,.3);color:var(--primary);background:rgba(52,152,219,.06); }
-    .bchip.ativo { background:rgba(52,152,219,.15);border-color:rgba(52,152,219,.45);color:#60b3f0;font-weight:700; }
-    .bchip-count { font-size:.62rem;opacity:.55;font-weight:600; }
+    .bchip:hover { border-color: rgba(59, 130, 246, .4); color: #93c5fd; background: rgba(59, 130, 246, .08); }
+    .bchip.ativo { background: rgba(59, 130, 246, .18); border-color: rgba(59, 130, 246, .52); color: #bfdbfe; font-weight: 700; }
+    .bchip-count { font-size: .64rem; opacity: .65; font-weight: 700; }
 
-    /* ══ FILTROS EXTRAS ══ */
+    /* ══ FILTROS EXTRAS COMPACTOS ══ */
     .filtros-extras {
-        display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;
-        padding:.8rem 1.1rem;background:rgba(255,255,255,.025);
-        border:1px solid rgba(255,255,255,.06);border-radius:12px;margin-bottom:1.1rem;
+        display: flex;
+        gap: .6rem;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        padding: .7rem .95rem;
+        background: rgba(255, 255, 255, .028);
+        border: 1px solid rgba(255, 255, 255, .07);
+        border-radius: 14px;
+        margin-bottom: .9rem;
     }
-    .fx-group { display:flex;flex-direction:column;gap:.18rem;min-width:120px;flex:1; }
+    .fx-group { display: flex; flex-direction: column; gap: .2rem; min-width: 115px; flex: 1; }
     .fx-group label {
-        font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
-        color:rgba(255,255,255,.28);
+        font-size: .62rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        color: rgba(203, 213, 225, .48);
     }
     .fx-group select {
-        padding:.45rem .7rem;background:rgba(255,255,255,.04);
-        border:1px solid rgba(255,255,255,.08);border-radius:8px;
-        color:rgba(255,255,255,.7);font-size:.8rem;font-family:var(--font-body);
-        cursor:pointer;transition:border-color .2s;min-height:0;
+        padding: .45rem .68rem;
+        background: rgba(15, 23, 42, .85);
+        border: 1px solid rgba(255, 255, 255, .1);
+        border-radius: 8px;
+        color: #e2e8f0;
+        font-size: .8rem;
+        font-family: var(--font-body);
+        cursor: pointer;
+        transition: border-color .2s;
+        min-height: 38px;
     }
-    .fx-group select:focus { outline:none;border-color:var(--primary); }
-    .fx-group select option { background:#1a1a2e; }
-    .fx-divider { width:1px;align-self:stretch;background:rgba(255,255,255,.05);margin:0 .1rem; }
-    .fx-toggle {
-        display:flex;align-items:center;gap:.45rem;cursor:pointer;
-        color:rgba(255,255,255,.4);font-size:.78rem;user-select:none;white-space:nowrap;
-    }
-    .fx-toggle input { accent-color:var(--primary); }
-    .fx-toggle:hover { color:rgba(255,255,255,.65); }
+    .fx-group select:focus { outline: none; border-color: var(--primary); }
+    .fx-group select option { background: #0f172a; }
+    .fx-divider { width: 1px; align-self: stretch; background: rgba(255, 255, 255, .06); margin: 0 .1rem; }
+
     #btn-clear-all {
-        display:none;align-items:center;gap:.3rem;margin-left:auto;
-        padding:.35rem .85rem;border-radius:99px;
-        border:1px solid rgba(239,68,68,.25);background:rgba(239,68,68,.07);
-        color:#ef4444;font-size:.73rem;font-weight:600;cursor:pointer;
-        font-family:var(--font-body);transition:all .2s;white-space:nowrap;
+        display: none;
+        align-items: center;
+        gap: .3rem;
+        margin-left: auto;
+        padding: .42rem .9rem;
+        border-radius: 99px;
+        border: 1px solid rgba(239, 68, 68, .3);
+        background: rgba(239, 68, 68, .08);
+        color: #fca5a5;
+        font-size: .74rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: var(--font-body);
+        transition: all .2s;
+        white-space: nowrap;
+        min-height: 36px;
     }
-    #btn-clear-all:hover { background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.4); }
-    #btn-clear-all.vis { display:inline-flex; }
+    #btn-clear-all:hover { background: rgba(239, 68, 68, .18); border-color: rgba(239, 68, 68, .5); color: #fff; }
+    #btn-clear-all.vis { display: inline-flex; }
 
     /* ══ RESULTS BAR ══ */
     .results-bar-new {
-        display:none;align-items:center;justify-content:space-between;
-        flex-wrap:wrap;gap:.5rem;
-        margin-bottom:1.1rem;padding:.55rem .95rem;
-        border-radius:10px;background:rgba(52,152,219,.05);
-        border:1px solid rgba(52,152,219,.1);
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin-bottom: 1rem;
+        padding: .5rem .9rem;
+        border-radius: 10px;
+        background: rgba(59, 130, 246, .06);
+        border: 1px solid rgba(59, 130, 246, .14);
     }
-    .results-bar-new.vis { display:flex; }
-    .results-bar-new span { font-size:.8rem;color:rgba(255,255,255,.45); }
-    .results-bar-new strong { color:var(--primary);font-weight:700; }
+    .results-bar-new.vis { display: flex; }
+    .results-bar-new span { font-size: .82rem; color: rgba(226, 232, 240, .68); }
+    .results-bar-new strong { color: #93c5fd; font-weight: 700; }
 
-    /* ══ ANIMAÇÃO CARDS ══ */
-    @keyframes cardIn {
-        from { opacity:0;transform:translateY(18px) scale(.98); }
-        to   { opacity:1;transform:translateY(0) scale(1); }
+    @media (max-width: 900px) {
+        .region-cards, .region-cards.region-cards--two { grid-template-columns: 1fr 1fr; }
     }
-    #gallery .imovel { animation:cardIn .35s ease both; }
-    #gallery .imovel:nth-child(1){animation-delay:0ms}
-    #gallery .imovel:nth-child(2){animation-delay:55ms}
-    #gallery .imovel:nth-child(3){animation-delay:110ms}
-    #gallery .imovel:nth-child(4){animation-delay:165ms}
-    #gallery .imovel:nth-child(5){animation-delay:220ms}
-    #gallery .imovel:nth-child(6){animation-delay:275ms}
-
-    /* ══ CARD DE TERRENOS ══ */
-    .terrenos-card {
-        position:relative;
-        background:rgba(15,18,26,.95);
-        border:1.5px solid rgba(255,255,255,.07);
-        border-radius:16px;padding:1.1rem 1.2rem;
-        cursor:pointer;overflow:hidden;min-height:108px;
-        display:flex;flex-direction:column;gap:.45rem;
-        transition:border-color .25s,box-shadow .25s,transform .2s;
-        user-select:none;margin-bottom:1.1rem;
+    @media (max-width: 640px) {
+        .region-cards, .region-cards.region-cards--two { grid-template-columns: 1fr; }
+        .filtros-extras { flex-direction: column; align-items: stretch; }
+        .fx-divider { display: none; }
+        #btn-clear-all { margin-left: 0; width: 100%; justify-content: center; }
     }
-    .terrenos-card::after {
-        content:'';position:absolute;inset:0;border-radius:14px;opacity:0;
-        transition:opacity .3s;pointer-events:none;
-        background:linear-gradient(135deg,rgba(245,158,11,.1) 0%,transparent 65%);
-    }
-    .terrenos-card:hover { transform:translateY(-2px); }
-    .terrenos-card:hover::after,.terrenos-card.active::after { opacity:1; }
-    .terrenos-card:hover,.terrenos-card.active {
-        border-color:rgba(245,158,11,.5);
-        box-shadow:0 0 0 1px rgba(245,158,11,.15),0 10px 30px rgba(0,0,0,.5);
-    }
-    .terrenos-card .rc-bg {
-        position:absolute;right:-8px;bottom:-8px;
-        width:88px;height:78px;object-fit:cover;
-        border-radius:10px;opacity:.1;filter:blur(1.5px);
-        pointer-events:none;transition:opacity .3s;
-    }
-    .terrenos-card:hover .rc-bg,.terrenos-card.active .rc-bg { opacity:.22; }
-    .terrenos-card .rc-header {
-        display:flex;align-items:flex-start;justify-content:space-between;
-        gap:.5rem;position:relative;z-index:1;
-    }
-    .terrenos-card .rc-icon {
-        width:34px;height:34px;border-radius:10px;
-        display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;
-        background:rgba(245,158,11,.15);color:#f59e0b;
-    }
-    .terrenos-card .rc-count { display:flex;flex-direction:column;align-items:flex-end;gap:.02rem;font-size:.68rem;color:rgba(255,255,255,.4);font-weight:600; }
-    .terrenos-card .rc-count-num { font-size:1.4rem;font-weight:800;line-height:1;color:#fff;font-family:var(--font-title);transition:color .2s; }
-    .terrenos-card:hover .rc-count-num,.terrenos-card.active .rc-count-num { color:#f59e0b; }
-    .terrenos-card .rc-title { font-size:.92rem;font-weight:700;color:#fff;position:relative;z-index:1; }
-    .terrenos-card .rc-bairros { display:flex;flex-wrap:wrap;gap:.3rem;position:relative;z-index:1; }
-    .terrenos-card .rc-chip {
-        font-size:.66rem;color:rgba(255,255,255,.45);padding:.15rem .5rem;border-radius:99px;
-        border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);font-weight:500;
-        transition:all .2s;white-space:nowrap;cursor:pointer;
-    }
-    .terrenos-card .rc-chip:hover { border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.75); }
-    .terrenos-card .rc-chip.ativo { background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.4);color:#fbbf24;font-weight:700; }
-    /* Badge contagem de terrenos no label de filtros */
-    .terrenos-label-badge {
-        display:inline-flex;align-items:center;gap:.3rem;
-        background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);
-        color:#f59e0b;font-size:.62rem;font-weight:700;
-        padding:.1rem .5rem;border-radius:99px;margin-left:.4rem;
-    }
-
-    @media(max-width:600px){
-        .region-cards{grid-template-columns:1fr;}
-        .filtros-extras{flex-direction:column;align-items:stretch;}
-        .fx-divider{display:none;}
-        #btn-clear-all{margin-left:0;width:100%;justify-content:center;}
-        .terrenos-card{min-height:auto;}
-    }
-    /* Menos reflow ao rolar com muitos cards */
     #gallery .imovel { contain: layout; }
     </style>
 </head>
 <body class="imoveis-page">
     <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo</a>
-    <header>
-        <nav>
-            <div class="logo">
-                <span class="logo-text">LB</span>
-                <span class="logo-full">Leandro Bomfim</span>
-            </div>
-            <ul>
-                <li><a href="index.html">Início</a></li>
-                <li><a href="imoveis.html" class="active">Imóveis</a></li>
-                <li><a href="contato.html">Contato</a></li>
-            </ul>
-            <div class="menu-toggle" aria-label="Menu" role="button" tabindex="0">
-                <span></span><span></span><span></span>
-            </div>
-        </nav>
-    </header>
+
+    <header data-shared-header></header>
 
     <main id="conteudo-principal" tabindex="-1">
         <!-- HERO -->
-        <div class="imoveis-hero fade-in">
+        <div class="imoveis-hero">
             <h1>Encontre seu Imóvel</h1>
-            <p>Imóveis de alto padrão na Zona Sul e Barra — do studio à cobertura de luxo.</p>
+            <p>Imóveis de alto padrão na Zona Sul, Barra da Tijuca e Recreio — do apartamento ao terreno exclusivo.</p>
             <div class="imoveis-search-wrap">
-                <i class="fas fa-search"></i>
-                <input type="text" id="busca-texto-top" placeholder="Buscar por título, bairro, tipo..." autocomplete="off" aria-label="Buscar imóveis">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="text" id="busca-texto-top" placeholder="Buscar por título, bairro, diferencial ou tipo..." autocomplete="off" aria-label="Buscar imóveis">
             </div>
         </div>
 
         <!-- FILTROS -->
-        <div class="filtros-section fade-in delay-1">
+        <div class="filtros-section">
+            <div class="filtros-label"><i class="fas fa-filter" style="font-size:.6rem" aria-hidden="true"></i> Filtrar por Região</div>
 
-            <div class="filtros-label"><i class="fas fa-filter" style="font-size:.6rem"></i> Filtrar por Região</div>
-
-            <!-- Region Cards -->
-            <div class="region-cards">
+            <!-- Region Cards em grid equilibrado -->
+            <div class="region-cards" id="region-cards-grid">
                 <!-- Zona Sul -->
-                <div class="region-card zona-sul" id="card-zona-sul" onclick="toggleRegion('zona-sul')">
-                    <img class="rc-bg" src="https://remax.azureedge.net/userimages/60/LargeWM/L_b74eaab9-55e3-43c2-8814-06f6152a1f05.jpg" alt="" loading="lazy">
+                <div class="region-card zona-sul" id="card-zona-sul" onclick="toggleRegion('zona-sul')" role="button" tabindex="0"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRegion('zona-sul');}">
                     <div class="rc-header">
-                        <div class="rc-icon"><i class="fas fa-umbrella-beach"></i></div>
+                        <div class="rc-icon"><i class="fas fa-umbrella-beach" aria-hidden="true"></i></div>
                         <div class="rc-count">
                             <span class="rc-count-num" id="count-zona-sul">—</span>
-                            <span>imóveis</span>
+                            <span id="count-zona-sul-label">imóveis</span>
                         </div>
                     </div>
                     <div class="rc-title">Zona Sul</div>
@@ -371,17 +412,17 @@
                     </div>
                 </div>
 
-                <!-- Barra & Região Oeste -->
-                <div class="region-card barra-recreio" id="card-barra-recreio" onclick="toggleRegion('barra-recreio')">
-                    <img class="rc-bg" src="https://imovio.com.br/wp-content/uploads/2023/02/3478296843.jpg" alt="" loading="lazy">
+                <!-- Barra & Zona Oeste -->
+                <div class="region-card barra-recreio" id="card-barra-recreio" onclick="toggleRegion('barra-recreio')" role="button" tabindex="0"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRegion('barra-recreio');}">
                     <div class="rc-header">
-                        <div class="rc-icon"><i class="fas fa-city"></i></div>
+                        <div class="rc-icon"><i class="fas fa-city" aria-hidden="true"></i></div>
                         <div class="rc-count">
                             <span class="rc-count-num" id="count-barra-recreio">—</span>
-                            <span>imóveis</span>
+                            <span id="count-barra-recreio-label">imóveis</span>
                         </div>
                     </div>
-                    <div class="rc-title">Barra &amp; Região Oeste</div>
+                    <div class="rc-title">Barra &amp; Zona Oeste</div>
                     <div class="rc-bairros" id="chips-barra-recreio">
                         <span class="rc-chip" data-bairro="Barra da Tijuca" onclick="selectBairroChip(event,'Barra da Tijuca')">Barra da Tijuca</span>
                         <span class="rc-chip" data-bairro="Barra Olímpica" onclick="selectBairroChip(event,'Barra Olímpica')">Barra Olímpica</span>
@@ -393,34 +434,31 @@
                         <span class="rc-chip" data-bairro="Grumari" onclick="selectBairroChip(event,'Grumari')">Grumari</span>
                     </div>
                 </div>
-            </div>
 
-            <!-- Card de Terrenos -->
-            <div class="terrenos-card" id="card-terrenos" onclick="toggleTipo('Terreno')">
-                <img class="rc-bg" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=200&q=60" alt="" loading="lazy">
-                <div class="rc-header">
-                    <div class="rc-icon"><i class="fas fa-drafting-compass"></i></div>
-                    <div class="rc-count">
-                        <span class="rc-count-num" id="count-terrenos">—</span>
-                        <span>terrenos</span>
+                <!-- Terrenos Disponíveis (mesmo grid equilibrado, ícone padronizado sem emoji) -->
+                <div class="region-card terrenos-card-item" id="card-terrenos" onclick="toggleTipo('Terreno')" role="button" tabindex="0"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTipo('Terreno');}">
+                    <div class="rc-header">
+                        <div class="rc-icon"><i class="fas fa-drafting-compass" aria-hidden="true"></i></div>
+                        <div class="rc-count">
+                            <span class="rc-count-num" id="count-terrenos">—</span>
+                            <span id="count-terrenos-label">terrenos</span>
+                        </div>
                     </div>
-                </div>
-                <div class="rc-title">🏗️ Terrenos Disponíveis</div>
-                <div class="rc-bairros" id="chips-terrenos">
-                    <!-- Populado dinamicamente pelo JS com os bairros dos terrenos -->
+                    <div class="rc-title">Terrenos Disponíveis</div>
+                    <div class="rc-bairros" id="chips-terrenos"></div>
                 </div>
             </div>
 
-            <!-- Bairros direto -->
-            <div class="bairros-direct-label">Ou escolha o bairro</div>
-            <div class="bairros-chips-row" id="bairros-chips-row">
-                <!-- Populado pelo JS após carregar imóveis -->
+            <!-- Bairros com imóveis disponíveis -->
+            <div class="bairros-direct-wrap" id="bairros-direct-wrap" style="display:none;">
+                <div class="bairros-chips-row" id="bairros-chips-row"></div>
             </div>
 
             <!-- Filtros extras -->
             <div class="filtros-extras">
                 <div class="fx-group">
-                    <label>Quartos</label>
+                    <label for="quartos">Quartos</label>
                     <select id="quartos">
                         <option value="">Todos</option>
                         <option value="1">1 quarto</option>
@@ -431,17 +469,17 @@
                 </div>
                 <div class="fx-divider"></div>
                 <div class="fx-group">
-                    <label>Preço</label>
+                    <label for="preco">Preço</label>
                     <select id="preco">
                         <option value="">Qualquer</option>
                         <option value="0-600000">Até R$ 600k</option>
                         <option value="600001-1000000">R$ 600k – 1M</option>
-                        <option value="1000001+">Acima R$ 1M</option>
+                        <option value="1000001+">Acima de R$ 1M</option>
                     </select>
                 </div>
                 <div class="fx-divider"></div>
                 <div class="fx-group">
-                    <label>Tipo</label>
+                    <label for="tipo">Tipo</label>
                     <select id="tipo">
                         <option value="">Todos</option>
                         <option value="Apartamento">Apartamento</option>
@@ -453,7 +491,7 @@
                 </div>
                 <div class="fx-divider"></div>
                 <div class="fx-group">
-                    <label>Ordenar</label>
+                    <label for="ordenar">Ordenar</label>
                     <select id="ordenar">
                         <option value="destaque">Destaques</option>
                         <option value="recentes">Mais recentes</option>
@@ -463,18 +501,19 @@
                     </select>
                 </div>
                 <div class="fx-divider"></div>
-                <label class="fx-toggle">
+                <label class="fx-switch" for="mostrar-vendidos">
                     <input type="checkbox" id="mostrar-vendidos">
-                    Mostrar vendidos
+                    <span class="fx-switch-track" aria-hidden="true"></span>
+                    <span>Mostrar vendidos</span>
                 </label>
-                <button id="btn-clear-all" onclick="limparFiltros()">
-                    <i class="fas fa-times"></i> Limpar
+                <button type="button" id="btn-clear-all" onclick="limparFiltros()">
+                    <i class="fas fa-times" aria-hidden="true"></i> Limpar
                 </button>
             </div>
 
             <!-- Results bar -->
             <div class="results-bar-new" id="results-bar-new">
-                <span id="results-text-new">Carregando...</span>
+                <span id="results-text-new">Carregando catálogo...</span>
             </div>
         </div>
 
@@ -483,100 +522,110 @@
             <div class="imovel-skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line skel-title"></div><div class="skel-tags"><div class="skel-tag"></div><div class="skel-tag"></div></div><div class="skel-line skel-price"></div><div class="skel-line skel-desc"></div><div class="skel-line skel-desc short"></div></div></div>
             <div class="imovel-skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line skel-title"></div><div class="skel-tags"><div class="skel-tag"></div><div class="skel-tag"></div></div><div class="skel-line skel-price"></div><div class="skel-line skel-desc"></div><div class="skel-line skel-desc short"></div></div></div>
             <div class="imovel-skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line skel-title"></div><div class="skel-tags"><div class="skel-tag"></div><div class="skel-tag"></div></div><div class="skel-line skel-price"></div><div class="skel-line skel-desc"></div><div class="skel-line skel-desc short"></div></div></div>
-            <div class="imovel-skeleton"><div class="skel-img"></div><div class="skel-body"><div class="skel-line skel-title"></div><div class="skel-tags"><div class="skel-tag"></div><div class="skel-tag"></div></div><div class="skel-line skel-price"></div><div class="skel-line skel-desc"></div><div class="skel-line skel-desc short"></div></div></div>
         </section>
 
-        <section class="gallery" id="gallery" style="display:none;"></section>
+        <section class="gallery" id="gallery" style="display:none;" aria-label="Lista de imóveis"></section>
+
+        <!-- CAPTURA OFF-MARKET NO FINAL DA LISTAGEM -->
+        <section style="margin-top:3rem;" aria-labelledby="catalogo-offmarket-heading">
+            <div class="offmarket-card">
+                <div class="offmarket-copy">
+                    <div class="offmarket-badge">
+                        <i class="fas fa-key" aria-hidden="true"></i>
+                        <span>Atendimento Exclusivo · Off-Market</span>
+                    </div>
+                    <h2 id="catalogo-offmarket-heading">Não encontrou exatamente o que procura?</h2>
+                    <p>Tenho acesso a imóveis exclusivos fora do catálogo aberto na Zona Sul, Barra da Tijuca e Recreio. Me diga o seu perfil e receba opções sob medida direto no WhatsApp.</p>
+                </div>
+                <div class="offmarket-actions">
+                    <a href="index.html?quiz=1" class="cta-primary">
+                        <span>Responder perfil rápido</span>
+                        <i class="fas fa-magic" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://wa.me/5521981424469?text=Ol%C3%A1%20Leandro!%20N%C3%A3o%20encontrei%20exatamente%20o%20que%20procuro%20no%20cat%C3%A1logo%20e%20gostaria%20de%20conhecer%20op%C3%A7%C3%B5es%20exclusivas%20(off-market)."
+                       target="_blank" rel="noopener noreferrer" class="cta-whatsapp-solid"
+                       onclick="if(typeof trackWhatsAppClick==='function') trackWhatsAppClick('catalogo_offmarket')">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <span>Receber opções no WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- MODAL -->
+    <!-- MODAL DE DETALHES DO IMÓVEL -->
     <div class="modal-overlay" id="imovel-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-container">
-            <button class="modal-close" onclick="closeModal()" aria-label="Fechar modal"><i class="fas fa-times"></i></button>
+            <button type="button" class="modal-close" onclick="closeModal()" aria-label="Fechar detalhes do imóvel"><i class="fas fa-times" aria-hidden="true"></i></button>
             <div class="modal-gallery">
                 <div class="modal-main-photo-wrap">
-                    <img id="modal-main-photo" src="" alt="Foto principal" loading="lazy" decoding="async">
-                    <button class="modal-nav modal-prev" onclick="prevPhoto()"><i class="fas fa-chevron-left"></i></button>
-                    <button class="modal-nav modal-next" onclick="nextPhoto()"><i class="fas fa-chevron-right"></i></button>
+                    <img id="modal-main-photo" src="" alt="Foto principal do imóvel" loading="lazy" decoding="async" data-fallback-kind="property">
+                    <button type="button" class="modal-nav modal-prev" onclick="prevPhoto()" aria-label="Foto anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" class="modal-nav modal-next" onclick="nextPhoto()" aria-label="Próxima foto"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                     <div class="modal-photo-counter" id="modal-photo-counter">1 / 1</div>
                 </div>
                 <div class="modal-thumbs" id="modal-thumbs"></div>
             </div>
             <div class="modal-info">
+                <div class="modal-badges-row" id="modal-badges-row"></div>
                 <h2 id="modal-title"></h2>
-                <div class="modal-tags" id="modal-tags"></div>
                 <p class="modal-preco" id="modal-preco"></p>
+                <div class="modal-specs-grid" id="modal-specs-grid"></div>
+                <div class="modal-tags" id="modal-tags"></div>
+                <div class="modal-features-wrap" id="modal-features-wrap" style="display:none;">
+                    <div class="modal-features-title">Diferenciais</div>
+                    <div class="modal-features-list" id="modal-features-list"></div>
+                </div>
                 <p class="modal-descricao" id="modal-descricao"></p>
                 <div class="modal-cta-group">
-                    <a href="https://wa.me/5521981424469" id="modal-whatsapp" class="modal-cta" target="_blank" rel="noopener">
-                        <i class="fab fa-whatsapp"></i><span>Tenho Interesse</span>
+                    <a href="https://wa.me/5521981424469" id="modal-whatsapp" class="modal-cta" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <span id="modal-whatsapp-label">Consultar valor e agendar visita</span>
                     </a>
                     <a href="contato.html" class="modal-cta modal-cta-contato">
-                        <i class="fas fa-address-card"></i><span>Ver Contatos</span>
+                        <i class="fas fa-address-card" aria-hidden="true"></i>
+                        <span>Ver Contatos</span>
                     </a>
-                    <button id="modal-share-btn" class="modal-cta modal-cta-share">
-                        <i class="fas fa-share-alt"></i><span>Compartilhar</span>
+                    <button type="button" id="modal-share-btn" class="modal-cta modal-cta-share">
+                        <i class="fas fa-share-alt" aria-hidden="true"></i>
+                        <span>Compartilhar</span>
                     </button>
                 </div>
+            </div>
+            <!-- Barra sticky mobile -->
+            <div class="modal-sticky-bar" id="modal-sticky-bar">
+                <div class="modal-sticky-price" id="modal-sticky-price">Sob consulta</div>
+                <a href="https://wa.me/5521981424469" id="modal-sticky-wa" class="modal-sticky-cta" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                    <span id="modal-sticky-wa-label">Falar no WhatsApp</span>
+                </a>
             </div>
         </div>
     </div>
 
     <!-- Lightbox -->
-    <div id="lightbox-overlay" role="dialog" aria-modal="true">
-        <img id="lb-img" src="" alt="Foto ampliada">
-        <button class="lb-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
-        <button class="lb-prev" onclick="lbPrev()"><i class="fas fa-chevron-left"></i></button>
-        <button class="lb-next" onclick="lbNext()"><i class="fas fa-chevron-right"></i></button>
+    <div id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Visualização ampliada da foto">
+        <img id="lb-img" src="" alt="Foto ampliada" data-fallback-kind="property">
+        <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="Fechar foto ampliada"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <button type="button" class="lb-prev" onclick="lbPrev()" aria-label="Foto anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+        <button type="button" class="lb-next" onclick="lbNext()" aria-label="Próxima foto"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
         <div class="lb-counter" id="lb-counter">1 / 1</div>
     </div>
 
-    <button id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">
-        <i class="fas fa-arrow-up"></i>
+    <button type="button" id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </button>
 
-    <footer class="footer-rich">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <div class="footer-logo"><span class="logo-text">LB</span><span class="footer-logo-name">Leandro Bomfim</span></div>
-                <p class="footer-tagline">Corretor especialista em imóveis de alto padrão no Rio de Janeiro. CRECI-RJ 97315.</p>
-                <div class="footer-socials">
-                    <a href="https://wa.me/5521981424469" target="_blank" rel="noopener" class="footer-social-link"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://instagram.com/leopbomfim" target="_blank" rel="noopener" class="footer-social-link"><i class="fab fa-instagram"></i></a>
-                    <a href="mailto:leandromorenno007@gmail.com" class="footer-social-link"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-            <div class="footer-links"><h4>Navegação</h4><ul><li><a href="index.html">Início</a></li><li><a href="imoveis.html">Imóveis</a></li><li><a href="contato.html">Contato</a></li><li><a href="privacidade.html">Privacidade (LGPD)</a></li><li><a href="termos.html">Termos de Uso</a></li></ul></div>
-            <div class="footer-contact">
-                <h4>Contato</h4>
-                <a href="https://wa.me/5521981424469" class="footer-contact-item" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i><span>(21) 98142-4469</span></a>
-                <a href="mailto:leandromorenno007@gmail.com" class="footer-contact-item"><i class="fas fa-envelope"></i><span>leandromorenno007@gmail.com</span></a>
-                <a href="https://instagram.com/leopbomfim" class="footer-contact-item" target="_blank" rel="noopener"><i class="fab fa-instagram"></i><span>@leopbomfim</span></a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Leandro Bomfim Imóveis. Todos os direitos reservados.</p>
-            <p class="footer-creci">CRECI-RJ 97315 &nbsp;·&nbsp; Rio de Janeiro, RJ</p>
-        </div>
-    </footer>
-
-    <!-- WhatsApp + assistente: chat-widget.js -->
+    <footer data-shared-footer class="footer-rich"></footer>
 
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="config.js?v=2"></script>
     <script src="firebase-config.js"></script>
     <script src="tracker.js"></script>
-    <script src="script.js"></script>
-    <script>
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const s = document.createElement('script');
-                s.src = 'chat-widget.js';
-                s.async = true;
-                document.body.appendChild(s);
-            }, 3000);
-        });
-    </script>
+    <script src="script.js?v=8"></script>
+    <script src="chat-widget.js?v=8" defer></script>
+    <script src="cookie-banner.js?v=8" defer></script>
 </body>
 </html>
