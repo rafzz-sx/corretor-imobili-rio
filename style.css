@@ -6599,11 +6599,13 @@ button.cta-secondary[onclick*="openQuizModal"] i {
 }
 
 .ep-metric-val {
-    font-family: var(--font-title);
-    font-size: 1.45rem;
-    font-weight: 700;
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums tabular-nums;
     color: #f5f2eb;
-    line-height: 1;
+    line-height: 1.1;
     display: block;
 }
 
@@ -6838,11 +6840,12 @@ button.cta-secondary[onclick*="openQuizModal"] i {
 }
 
 .sim-slider-val {
-    font-family: var(--font-title);
-    font-size: 1.45rem;
-    font-weight: 700;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     color: #e2cfa4;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
 }
 
 .sim-range {
@@ -6876,12 +6879,13 @@ button.cta-secondary[onclick*="openQuizModal"] i {
 }
 
 .sim-res-installment {
-    font-family: var(--font-title);
-    font-size: clamp(2rem, 3.6vw, 2.65rem);
-    font-weight: 700;
+    font-family: var(--font-body);
+    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
     color: #f5f2eb;
-    line-height: 1.05;
-    font-variant-numeric: tabular-nums;
+    line-height: 1.08;
+    font-variant-numeric: lining-nums tabular-nums;
 }
 
 .sim-res-breakdown {
@@ -7176,6 +7180,24 @@ footer.footer-rich::before {
 }
 
 /* ── Responsividade das novas seções da Home ── */
+/* Tipografia numérica legível (evita algarismos old-style da Cormorant Garamond) */
+h1, h2, h3, .hero-editorial-title, .editorial-section-title {
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+}
+
+.imovel-preco,
+.modal-preco,
+.modal-sticky-price,
+.contato-stat-num,
+.ep-metric-val,
+.trust-number {
+    font-family: var(--font-body) !important;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+    letter-spacing: -0.02em;
+}
+
 @media (max-width: 1024px) {
     .hero-editorial-grid {
         grid-template-columns: 1fr;
