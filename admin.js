@@ -978,7 +978,7 @@ function renderRecentList(containerId, limit) {
     el.innerHTML = recent.map(i => {
         const precoTxt = window.LBHelpers ? window.LBHelpers.formatPropertyPrice(i).display : ('R$ ' + Number(i.preco || 0).toLocaleString('pt-BR'));
         return `<div class="recent-item" style="cursor:pointer;" onclick="editImovel('${escHtml(i.id)}')" title="Clique para editar">
-            <img src="${escHtml(i.imagem || fb)}" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto')">
+            <img src="${escHtml(i.imagem || fb)}" referrerpolicy="no-referrer" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto')">
             <div class="recent-info"><strong>${escHtml(i.titulo || 'Sem título')}</strong><span>${escHtml(i.bairro || '—')}${i.quartos ? ' · ' + i.quartos + ' qts' : ''}</span></div>
             <span class="recent-price">${escHtml(precoTxt)}</span>
         </div>`;
@@ -1141,7 +1141,7 @@ function renderImoveisGrid(list) {
         <article class="admin-prop-card${isDestaque ? ' is-destaque' : ''}${isOculto ? ' is-oculto' : ''}">
             <div class="apc-media">
                 <input type="checkbox" class="apc-check bulk-item-check" data-id="${escHtml(i.id)}" ${checked} onchange="toggleSelectImovel('${escHtml(i.id)}',this.checked)" aria-label="Selecionar imóvel">
-                <img src="${escHtml(i.imagem || fb)}" alt="${escHtml(i.titulo || 'Imóvel')}" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto')">
+                <img src="${escHtml(i.imagem || fb)}" alt="${escHtml(i.titulo || 'Imóvel')}" referrerpolicy="no-referrer" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto')">
                 <div class="apc-badges-top">
                     <span class="status-badge status-${escHtml(st)}">${statusMap[st] || 'Disponível'}</span>
                     ${isDestaque ? '<span class="status-badge" style="background:rgba(245,158,11,.22);color:#fbbf24;">★ Destaque</span>' : ''}
@@ -1203,7 +1203,7 @@ function renderImoveisTable(list) {
         const checked = _selectedImoveis.has(String(i.id)) ? 'checked' : '';
         return `<tr style="${isDestaque ? 'background:rgba(245,158,11,0.04);border-left:2px solid var(--amber);' : (isOculto ? 'opacity:0.65;' : '')}">
             <td><input type="checkbox" class="bulk-item-check" data-id="${escHtml(i.id)}" ${checked} onchange="toggleSelectImovel('${escHtml(i.id)}',this.checked)" aria-label="Selecionar"></td>
-            <td data-label="Foto"><img src="${escHtml(i.imagem || fb)}" class="table-img" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto')"></td>
+            <td data-label="Foto"><img src="${escHtml(i.imagem || fb)}" class="table-img" referrerpolicy="no-referrer" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto')"></td>
             <td data-label="Imóvel" style="color:var(--text-primary);font-weight:500;">
                 <div style="display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;">
                     <span style="cursor:pointer;" onclick="editImovel('${escHtml(i.id)}')">${escHtml(i.titulo || 'Sem título')}</span>
@@ -1479,7 +1479,7 @@ function renderLixeiraTable(list) {
     const fb = _adminFallbackThumb('Foto');
     container.innerHTML = `<div class="table-container"><table class="data-table"><thead><tr><th>Foto</th><th>Título</th><th>Bairro</th><th>Preço</th><th>Ações</th></tr></thead><tbody>${list.map(i => {
         const precoTxt = window.LBHelpers ? window.LBHelpers.formatPropertyPrice(i).display : ('R$ ' + Number(i.preco || 0).toLocaleString('pt-BR'));
-        return `<tr><td data-label="Foto"><img src="${escHtml(i.imagem || fb)}" class="table-img" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto')"></td><td data-label="Título" style="color:var(--text-primary);font-weight:500;">${escHtml(i.titulo || '')}</td><td data-label="Bairro">${escHtml(i.bairro || '—')}</td><td data-label="Preço" style="color:var(--accent);font-weight:600;">${escHtml(precoTxt)}</td><td data-label="Ações"><div class="table-actions"><button onclick="restaurarImovel('${escHtml(i.id)}')" class="btn-edit" title="Restaurar" style="color:var(--green);background:var(--green-soft);gap:.3rem;width:auto;padding:0 .7rem;font-size:.75rem;"><i class="fas fa-undo"></i> Restaurar</button><button onclick="deletePerma('${escHtml(i.id)}')" class="btn-delete" title="Excluir permanente"><i class="fas fa-times"></i></button></div></td></tr>`;
+        return `<tr><td data-label="Foto"><img src="${escHtml(i.imagem || fb)}" class="table-img" referrerpolicy="no-referrer" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto')"></td><td data-label="Título" style="color:var(--text-primary);font-weight:500;">${escHtml(i.titulo || '')}</td><td data-label="Bairro">${escHtml(i.bairro || '—')}</td><td data-label="Preço" style="color:var(--accent);font-weight:600;">${escHtml(precoTxt)}</td><td data-label="Ações"><div class="table-actions"><button onclick="restaurarImovel('${escHtml(i.id)}')" class="btn-edit" title="Restaurar" style="color:var(--green);background:var(--green-soft);gap:.3rem;width:auto;padding:0 .7rem;font-size:.75rem;"><i class="fas fa-undo"></i> Restaurar</button><button onclick="deletePerma('${escHtml(i.id)}')" class="btn-delete" title="Excluir permanente"><i class="fas fa-times"></i></button></div></td></tr>`;
     }).join('')}</tbody></table></div><div style="margin-top:1rem;display:flex;justify-content:flex-end;"><button onclick="esvaziarLixeira()" class="btn-danger"><i class="fas fa-fire"></i> Esvaziar lixeira</button></div>`;
 }
 
@@ -1935,7 +1935,7 @@ function renderTopList(id, list, tipo) {
     const fb = _adminFallbackThumb('Foto');
     el.innerHTML = list.map(i => {
         const precoTxt = window.LBHelpers ? window.LBHelpers.formatPropertyPrice(i).display : ('R$ ' + Number(i.preco || 0).toLocaleString('pt-BR'));
-        return `<div class="recent-item"><img src="${escHtml(i.imagem || fb)}" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto')"><div class="recent-info"><strong>${escHtml(i.titulo || '')}</strong><span>${escHtml(i.bairro || '')}</span></div><span class="recent-price">${tipo === 'preco' ? escHtml(precoTxt) : (i.area || 0) + ' m²'}</span></div>`;
+        return `<div class="recent-item"><img src="${escHtml(i.imagem || fb)}" referrerpolicy="no-referrer" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto')"><div class="recent-info"><strong>${escHtml(i.titulo || '')}</strong><span>${escHtml(i.bairro || '')}</span></div><span class="recent-price">${tipo === 'preco' ? escHtml(precoTxt) : (i.area || 0) + ' m²'}</span></div>`;
     }).join('');
 }
 
@@ -2886,7 +2886,7 @@ function renderMediaPhotosList() {
     container.innerHTML = _editorPhotos.map((url, idx) => `
         <div class="media-photo-item ${idx === 0 ? 'is-cover' : ''}">
             <div class="media-photo-thumb">
-                <img src="${escHtml(url || fb)}" alt="Foto ${idx + 1}" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto ${idx + 1}')">
+                <img src="${escHtml(url || fb)}" alt="Foto ${idx + 1}" referrerpolicy="no-referrer" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Foto ${idx + 1}')">
                 ${idx === 0 ? '<span class="media-cover-tag">★ CAPA</span>' : ''}
             </div>
             <div class="media-photo-controls">
@@ -3112,7 +3112,7 @@ function renderLivePreview() {
 
     el.innerHTML = `
         <div class="lp-img-wrap">
-            <img src="${escHtml(cover)}" alt="Prévia" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Prévia')">
+            <img src="${escHtml(cover)}" alt="Prévia" referrerpolicy="no-referrer" onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','Prévia')">
             ${imo.bairro ? `<span class="lp-bairro-badge">${escHtml(imo.bairro)}</span>` : ''}
             ${imo.destaque ? '<span class="lp-dest-badge">★ Destaque</span>' : ''}
             <span class="lp-media-count"><i class="fas ${validVideos.length ? 'fa-photo-video' : 'fa-images'}"></i> ${totalMedia} ${totalMedia === 1 ? 'mídia' : 'mídias'}</span>

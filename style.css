@@ -2252,7 +2252,9 @@ body.imoveis-page header {
 }
 
 /* ========== MODAL SAIBA MAIS ========== */
+html.modal-open,
 body.modal-open,
+html.quiz-modal-open,
 body.quiz-modal-open {
     overflow: hidden !important;
 }
@@ -3428,13 +3430,37 @@ body.quiz-modal-open {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.96);
-    z-index: 2000;
+    z-index: 20050;
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease;
+}
+
+.lb-media-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 92vw;
+    max-height: 88vh;
+    pointer-events: none;
+}
+
+.modal-main-media-slot {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-main-media-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 #lightbox-overlay.active {
@@ -4993,43 +5019,44 @@ body.modal-open #lb-contact-dock {
 
 /* ========== QUIZ MODAL ========== */
 .quiz-modal {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 10050;
-    isolation: isolate;
-    display: flex;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 20000 !important;
+    display: none;
     align-items: center;
     justify-content: center;
     padding: 1rem;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
 .quiz-modal.active {
+    display: flex !important;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
 }
 
 .quiz-overlay {
-    position: fixed;
+    position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    background: rgba(4, 8, 18, 0.88);
+    background: rgba(4, 7, 13, 0.88);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     z-index: 1;
 }
 
 .quiz-content {
-    background: linear-gradient(155deg, rgba(15, 23, 42, 0.98), rgba(11, 17, 30, 0.98));
-    border: 1px solid rgba(59, 130, 246, 0.28);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    background: linear-gradient(155deg, rgba(18, 23, 33, 0.99), rgba(10, 13, 19, 0.99));
+    border: 1px solid rgba(200, 169, 110, 0.34);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8);
     width: 100%;
     max-width: 520px;
     max-height: 90vh;
@@ -5037,10 +5064,10 @@ body.modal-open #lb-contact-dock {
     border-radius: var(--radius-lg);
     position: relative;
     z-index: 10;
-    transform: translateY(18px) scale(0.97);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(14px) scale(0.98);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     scrollbar-width: thin;
-    scrollbar-color: rgba(59, 130, 246, 0.4) rgba(15, 23, 42, 0.3);
+    scrollbar-color: rgba(200, 169, 110, 0.45) rgba(15, 23, 42, 0.3);
 }
 
 .quiz-content::-webkit-scrollbar {
@@ -5052,7 +5079,7 @@ body.modal-open #lb-contact-dock {
 }
 
 .quiz-content::-webkit-scrollbar-thumb {
-    background: rgba(59, 130, 246, 0.45);
+    background: rgba(200, 169, 110, 0.45);
     border-radius: 999px;
 }
 
@@ -5083,11 +5110,13 @@ body.modal-open #lb-contact-dock {
     border-bottom: 1px solid var(--border-light);
 }
 
+.quiz-header h2,
 .quiz-header h3 {
     font-family: var(--font-title);
-    font-size: 1.5rem;
+    font-size: 1.65rem;
+    font-weight: 600;
     margin-bottom: 1rem;
-    color: white;
+    color: #f5f2eb;
 }
 
 .quiz-progress {
@@ -5351,14 +5380,15 @@ body.quiz-modal-open {
 }
 
 .quiz-content .quiz-chip:hover {
-    border-color: rgba(125, 211, 252, 0.55) !important;
-    color: #7dd3fc !important;
-    background: rgba(59, 130, 246, 0.18) !important;
+    border-color: rgba(200, 169, 110, 0.55) !important;
+    color: #e2cfa4 !important;
+    background: rgba(200, 169, 110, 0.14) !important;
 }
 
 .quiz-content .quiz-chip-active {
-    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
-    color: #fff !important;
+    background: linear-gradient(135deg, #d4b77d, #b08f52) !important;
+    color: #0a0d12 !important;
+    font-weight: 700 !important;
     border-color: transparent !important;
 }
 
@@ -6671,12 +6701,22 @@ button.cta-secondary[onclick*="openQuizModal"] i {
     color: #ffffff;
 }
 
-/* Grid assimétrico: card #1 ocupa destaque maior quando há 3+ itens */
+/* Grid dinâmico: 1 ou 2 cards centralizados; 3+ cards com destaque assinatura */
 .editorial-showcase-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.4rem;
     align-items: stretch;
+}
+
+.editorial-showcase-grid.is-single {
+    grid-template-columns: minmax(0, 620px);
+    justify-content: center;
+}
+
+.editorial-showcase-grid.is-duo {
+    grid-template-columns: repeat(2, minmax(0, 500px));
+    justify-content: center;
 }
 
 .editorial-showcase-grid.has-signature-lead {
@@ -6695,6 +6735,32 @@ button.cta-secondary[onclick*="openQuizModal"] i {
     border-color: rgba(200, 169, 110, 0.36);
 }
 
+/* Atributos escaneáveis dos cards no tema dark/dourado */
+.imovel-details-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+}
+
+.detail-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.24rem 0.62rem;
+    border-radius: 8px;
+    background: rgba(245, 242, 235, 0.05);
+    border: 1px solid rgba(245, 242, 235, 0.09);
+    color: #d6dde8;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.detail-tag i {
+    color: #c8a96e;
+    font-size: 0.7rem;
+}
+
 /* ══════════════════════════════════════════════════════════
    EXPLORADOR VISUAL DE REGIÕES (Dados vivos do Firestore)
    ══════════════════════════════════════════════════════════ */
@@ -6702,6 +6768,67 @@ button.cta-secondary[onclick*="openQuizModal"] i {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
+}
+
+.regions-showcase-grid.regions-showcase-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.category-transversal-wrap {
+    margin-top: 1.25rem;
+}
+
+.category-transversal-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #8c96a6;
+    margin-bottom: 0.55rem;
+}
+
+.region-editorial-card--wide {
+    min-height: auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.25rem 1.55rem;
+}
+
+.re-wide-left {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.re-wide-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 0.25rem;
+}
+
+.re-wide-title-row h3 {
+    font-family: var(--font-title);
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: #f5f2eb;
+    margin: 0;
+}
+
+.re-wide-left p {
+    font-size: 0.84rem;
+    color: #9ba5b4;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.region-editorial-card--wide .re-footer {
+    margin-top: 0;
+    flex-shrink: 0;
 }
 
 .region-editorial-card {
@@ -7160,10 +7287,15 @@ button.cta-secondary[onclick*="openQuizModal"] i {
     color: #8c96a6;
 }
 
-/* ── Footer harmonizado ── */
+/* ── Footer harmonizado + folga segura para dock flutuante do WhatsApp ── */
 footer.footer-rich {
     background: linear-gradient(180deg, #0d1119 0%, #07090d 100%) !important;
     border-top: 1px solid rgba(200, 169, 110, 0.2) !important;
+    padding-bottom: 4.75rem;
+}
+
+footer.footer-rich .footer-bottom {
+    padding-right: 5rem;
 }
 
 footer.footer-rich::before {
@@ -7228,12 +7360,29 @@ h1, h2, h3, .hero-editorial-title, .editorial-section-title {
         min-height: 48px;
     }
 
-    .regions-showcase-grid {
+    .regions-showcase-grid,
+    .regions-showcase-grid.regions-showcase-grid--two {
         grid-template-columns: 1fr;
     }
 
+    .region-editorial-card--wide {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
     .editorial-showcase-grid,
+    .editorial-showcase-grid.is-single,
+    .editorial-showcase-grid.is-duo,
     .editorial-showcase-grid.has-signature-lead {
         grid-template-columns: 1fr;
+    }
+
+    footer.footer-rich {
+        padding-bottom: 5.5rem;
+    }
+
+    footer.footer-rich .footer-bottom {
+        padding-right: 1.2rem;
     }
 }

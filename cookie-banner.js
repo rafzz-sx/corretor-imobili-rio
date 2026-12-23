@@ -40,26 +40,26 @@
             style.textContent = `
             #lb-privacy-banner {
                 position: fixed;
-                bottom: max(1rem, env(safe-area-inset-bottom, 0px));
-                left: max(1rem, env(safe-area-inset-left, 0px));
+                bottom: max(0.9rem, env(safe-area-inset-bottom, 0px));
+                left: max(0.9rem, env(safe-area-inset-left, 0px));
                 right: auto;
-                max-width: min(560px, calc(100vw - 6.2rem));
-                background: rgba(16, 21, 31, 0.96);
-                backdrop-filter: blur(14px);
-                -webkit-backdrop-filter: blur(14px);
-                border: 1px solid rgba(200, 169, 110, 0.3);
-                border-radius: 16px;
-                padding: 0.95rem 1.15rem;
-                box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
-                z-index: 980;
+                max-width: min(410px, calc(100vw - 5.8rem));
+                background: rgba(14, 19, 28, 0.94);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(200, 169, 110, 0.26);
+                border-radius: 13px;
+                padding: 0.65rem 0.9rem;
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+                z-index: 970;
                 display: flex;
                 align-items: center;
-                gap: 1rem;
+                gap: 0.75rem;
                 font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-                color: #cfd5e0;
+                color: #b8c2d1;
                 opacity: 0;
-                transform: translateY(16px);
-                transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+                transform: translateY(14px);
+                transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
                 box-sizing: border-box;
             }
             #lb-privacy-banner.active {
@@ -67,13 +67,13 @@
                 transform: translateY(0);
             }
             .lb-pb-text {
-                font-size: 0.78rem;
-                line-height: 1.5;
+                font-size: 0.72rem;
+                line-height: 1.42;
                 flex: 1;
                 min-width: 0;
             }
             .lb-pb-text strong {
-                color: #f8fafc;
+                color: #f5f2eb;
                 font-weight: 600;
             }
             .lb-pb-text a {
@@ -88,7 +88,7 @@
             .lb-pb-actions {
                 display: flex;
                 align-items: center;
-                gap: 0.5rem;
+                gap: 0.4rem;
                 flex-shrink: 0;
             }
             .lb-pb-accept {
@@ -96,18 +96,18 @@
                 color: #0a0d12;
                 border: none;
                 border-radius: 999px;
-                padding: 0.55rem 1.1rem;
-                font-size: 0.78rem;
+                padding: 0.42rem 0.9rem;
+                font-size: 0.73rem;
                 font-weight: 700;
                 cursor: pointer;
                 font-family: inherit;
                 white-space: nowrap;
                 transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
-                box-shadow: 0 4px 14px rgba(200, 169, 110, 0.28);
+                box-shadow: 0 3px 10px rgba(200, 169, 110, 0.26);
             }
             .lb-pb-accept:hover {
                 transform: translateY(-1px);
-                box-shadow: 0 6px 18px rgba(200, 169, 110, 0.42);
+                box-shadow: 0 5px 14px rgba(200, 169, 110, 0.4);
             }
             body.modal-open #lb-privacy-banner,
             body.quiz-modal-open #lb-privacy-banner {
@@ -117,20 +117,20 @@
             @media (max-width: 680px) {
                 #lb-privacy-banner {
                     left: 0.75rem;
-                    right: 0.75rem;
+                    right: 5.1rem;
                     max-width: none;
-                    bottom: calc(5.1rem + env(safe-area-inset-bottom, 0px));
-                    flex-direction: column;
-                    align-items: stretch;
-                    gap: 0.7rem;
-                    padding: 0.85rem 1rem;
+                    bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 0.6rem;
+                    padding: 0.6rem 0.75rem;
                 }
-                .lb-pb-actions {
-                    justify-content: flex-end;
+                .lb-pb-text {
+                    font-size: 0.69rem;
                 }
                 .lb-pb-accept {
-                    width: 100%;
-                    padding: 0.65rem 1rem;
+                    padding: 0.4rem 0.78rem;
+                    font-size: 0.71rem;
                 }
             }
             `;
@@ -144,11 +144,10 @@
 
         banner.innerHTML = `
             <div class="lb-pb-text">
-                <strong>Privacidade &amp; Cookies:</strong> Usamos armazenamento local no navegador para salvar seus imóveis favoritos, lembrar filtros de busca e aprimorar sua experiência, em conformidade com a LGPD. Consulte nossa
-                <a href="privacidade.html">Política de Privacidade</a> e <a href="termos.html">Termos de Uso</a>.
+                <strong>Privacidade:</strong> Salvamos filtros e favoritos localmente (<a href="privacidade.html">LGPD</a> · <a href="termos.html">Termos</a>).
             </div>
             <div class="lb-pb-actions">
-                <button type="button" class="lb-pb-accept" id="_lb-privacy-accept-btn">Entendi</button>
+                <button type="button" class="lb-pb-accept" id="_lb-privacy-accept-btn">OK</button>
             </div>
         `;
 

@@ -166,7 +166,7 @@
             : '';
         el.innerHTML = `
             <div class="lb-ad-image-wrap">
-                <img src="${escapeHtml(ad.img || fallbackImg)}" alt="${tituloEsc}" loading="lazy"
+                <img src="${escapeHtml(ad.img || fallbackImg)}" alt="${tituloEsc}" loading="lazy" referrerpolicy="no-referrer"
                      onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property','${bairroEsc}')">
                 <span class="lb-ad-badge">${badgeEsc}</span>
                 <button type="button" class="lb-ad-close" id="lb-ad-close-btn" aria-label="Fechar anúncio">&#10005;</button>
@@ -484,12 +484,11 @@
             window.location.href = 'index.html?quiz=1';
             return;
         }
-        // Garante que o modal esteja sempre no nível raiz de <body> (evita qualquer stacking context)
-        if (modal.parentElement !== document.body) {
-            document.body.appendChild(modal);
-        }
+        // Portal direto no final de document.body: garante topo da árvore de empilhamento
+        document.body.appendChild(modal);
         resetQuizUi();
         modal.classList.add('active');
+        document.documentElement.classList.add('quiz-modal-open');
         document.body.classList.add('quiz-modal-open');
         window.showQuizStep(1);
         bindQuizEscape();
@@ -502,6 +501,7 @@
     window.closeQuizModal = function () {
         const modal = document.getElementById('quiz-modal');
         if (modal) modal.classList.remove('active');
+        document.documentElement.classList.remove('quiz-modal-open');
         document.body.classList.remove('quiz-modal-open');
         const t = document.getElementById('quiz-submit-text');
         if (t) t.textContent = 'Ver opções compatíveis';

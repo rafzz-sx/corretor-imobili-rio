@@ -426,7 +426,7 @@ function buildPropertyCardHTML(imo, options) {
     return `
         <article class="imovel" onclick="${cardClick}">
             <div class="imovel-img-wrap">
-                <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(imo.titulo || 'Imóvel')}" loading="lazy" width="400" height="300"
+                <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(imo.titulo || 'Imóvel')}" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="400" height="300"
                      data-fallback-kind="property" data-fallback-label="${escapeHtml(imo.bairro || 'Foto em atualização')}"
                      onerror="if(window.LBHelpers) window.LBHelpers.applyImageFallback(this,'property',this.dataset.fallbackLabel)">
                 ${!onHome ? `<button type="button" class="favorito-btn ${isFav ? 'favorito-ativo' : ''}"
@@ -475,7 +475,7 @@ function renderHomeFeatured(list) {
     });
     if (safeEl('home-count-zs')) safeText('home-count-zs', cZS > 0 ? `${cZS} ${pluralize(cZS, 'imóvel', 'imóveis')}` : 'Consultar opções');
     if (safeEl('home-count-br')) safeText('home-count-br', cBR > 0 ? `${cBR} ${pluralize(cBR, 'imóvel', 'imóveis')}` : 'Consultar opções');
-    if (safeEl('home-count-terrenos')) safeText('home-count-terrenos', cTer > 0 ? `${cTer} ${pluralize(cTer, 'terreno', 'terrenos')}` : 'Consultar lotes');
+    if (safeEl('home-count-terrenos')) safeText('home-count-terrenos', cTer > 0 ? `${cTer} ${pluralize(cTer, 'terreno', 'terrenos')} no Rio` : 'Consultar lotes');
 
     if (!grid) return;
 
@@ -490,6 +490,8 @@ function renderHomeFeatured(list) {
     const maxItems = destaques.length > 3 ? Math.min(6, destaques.length) : 3;
     const selecionados = [...destaques, ...outros].slice(0, maxItems);
 
+    grid.classList.toggle('is-single', selecionados.length === 1);
+    grid.classList.toggle('is-duo', selecionados.length === 2);
     grid.classList.toggle('has-signature-lead', selecionados.length >= 3);
     grid.innerHTML = selecionados.map(imo => buildPropertyCardHTML(imo, { onHome: true })).join('');
     if (skel) skel.style.display = 'none';
@@ -1096,6 +1098,13 @@ function closeModal() {
     document.querySelector('.modal-main-photo-wrap .lb-video-spinner')?.remove();
     const iframe = document.querySelector('iframe.modal-video-embed');
     if (iframe) { if (iframe._vfh) window.removeEventListener('message', iframe._vfh); iframe.src = ''; iframe.remove(); }
+    // Remove <img> principal ao fechar para não manter <img src=""> ocioso no DOM
+    const slot = safeEl('modal-main-media-slot');
+    if (slot) slot.replaceChildren();
+    else {
+        const legacyImg = safeEl('modal-main-photo');
+        if (legacyImg) legacyImg.remove();
+    }
 
     closeLightbox();
     const modal = safeEl('imovel-modal');
@@ -1187,6 +1196,7 @@ function _createModalThumbEl(m, idx, loadEager) {
         const img = document.createElement('img');
         img.alt = `Foto ${idx + 1}`;
         img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
         img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:8px;display:block;';
         img.onerror = function () {
             if (_H().applyImageFallback) _H().applyImageFallback(this, 'property', 'Foto');
@@ -1298,11 +1308,31 @@ function _setupThumbObserver(container) {
     container.querySelectorAll('img[data-src]').forEach(img => _thumbObs.observe(img));
 }
 
+function _ensureModalMainImg(mainWrap) {
+    let img = safeEl('modal-main-photo');
+    if (!img) {
+        img = document.createElement('img');
+        img.id = 'modal-main-photo';
+        img.alt = currentImovel?.titulo ? `Foto de ${currentImovel.titulo}` : 'Foto principal do imóvel';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.dataset.fallbackKind = 'property';
+        const slot = safeEl('modal-main-media-slot');
+        if (slot) {
+            slot.replaceChildren(img);
+        } else if (mainWrap) {
+            mainWrap.insertBefore(img, mainWrap.firstChild);
+        }
+    }
+    return img;
+}
+
 function renderModalPhotos(opts) {
     opts = opts || {};
     const deferThumbs = !!opts.deferThumbs;
     const mainWrap = document.querySelector('.modal-main-photo-wrap');
-    const mainImg = safeEl('modal-main-photo');
+    const mediaSlot = safeEl('modal-main-media-slot');
+    let mainImg = safeEl('modal-main-photo');
     const thumbs = safeEl('modal-thumbs');
     const counter = safeEl('modal-photo-counter');
     if (!mainWrap || !thumbs) return;
@@ -1389,11 +1419,20 @@ function renderModalPhotos(opts) {
             });
         }
         mainWrap.appendChild(ph);
-    } else if (mainImg) {
+        if (mediaSlot) mediaSlot.replaceChildren();
+    } else if (media.src) {
+        mainImg = _ensureModalMainImg(mainWrap);
         mainImg.style.display = 'block';
-        delete mainImg.dataset.lbFallbackApplied;
-        mainImg.classList.remove('lb-img-fallback');
-        mainImg.src = media.src;
+        mainImg.alt = currentImovel?.titulo ? `Foto de ${currentImovel.titulo}` : 'Foto principal do imóvel';
+        if (_H().setImgSrcSafely) {
+            _H().setImgSrcSafely(mainImg, media.src, 'property', currentImovel?.bairro || 'Foto em atualização');
+        } else {
+            delete mainImg.dataset.lbFallbackApplied;
+            delete mainImg.dataset.lbRetried;
+            mainImg.classList.remove('lb-img-fallback');
+            mainImg.referrerPolicy = 'no-referrer';
+            mainImg.src = media.src;
+        }
         mainImg.onerror = () => {
             if (_H().applyImageFallback) _H().applyImageFallback(mainImg, 'property', currentImovel?.bairro || 'Foto em atualização');
         };
@@ -1506,25 +1545,56 @@ function nextPhoto() {
 //  LIGHTBOX
 // ══════════════════════════════════════════════════════════
 function openLightbox(fotoIdx) {
+    if (!currentImovelFotos.length) return;
     lightboxIndex = Math.max(0, Math.min(fotoIdx, currentImovelFotos.length - 1));
     const lb = safeEl('lightbox-overlay');
     if (!lb) return;
+    if (lb.parentElement !== document.body) document.body.appendChild(lb);
     _renderLb();
     lb.classList.add('active');
 }
 function _renderLb() {
-    const img = safeEl('lb-img');
+    const lb = safeEl('lightbox-overlay');
+    const slot = safeEl('lb-media-slot');
     const ctr = safeEl('lb-counter');
+    const src = currentImovelFotos[lightboxIndex] || '';
+    if (!src) return;
+    let img = safeEl('lb-img');
+    if (!img && lb) {
+        img = document.createElement('img');
+        img.id = 'lb-img';
+        img.alt = currentImovel?.titulo ? `Foto ampliada — ${currentImovel.titulo}` : 'Foto ampliada';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.dataset.fallbackKind = 'property';
+        if (slot) slot.replaceChildren(img);
+        else lb.insertBefore(img, lb.firstChild);
+    }
     if (img) {
-        delete img.dataset.lbFallbackApplied;
-        img.src = currentImovelFotos[lightboxIndex] || getFallbackImg('property', 'Foto em atualização');
+        if (_H().setImgSrcSafely) {
+            _H().setImgSrcSafely(img, src, 'property', currentImovel?.bairro || 'Foto em atualização');
+        } else {
+            delete img.dataset.lbFallbackApplied;
+            delete img.dataset.lbRetried;
+            img.referrerPolicy = 'no-referrer';
+            img.src = src;
+        }
         img.onerror = function () {
-            if (_H().applyImageFallback) _H().applyImageFallback(this, 'property', 'Foto em atualização');
+            if (_H().applyImageFallback) _H().applyImageFallback(this, 'property', currentImovel?.bairro || 'Foto em atualização');
         };
     }
     if (ctr) ctr.textContent = `${lightboxIndex + 1} / ${currentImovelFotos.length}`;
 }
-function closeLightbox() { const lb = safeEl('lightbox-overlay'); if (lb) lb.classList.remove('active'); }
+function closeLightbox() {
+    const lb = safeEl('lightbox-overlay');
+    if (lb) lb.classList.remove('active');
+    const slot = safeEl('lb-media-slot');
+    if (slot) slot.replaceChildren();
+    else {
+        const img = safeEl('lb-img');
+        if (img) img.remove();
+    }
+}
 function lbPrev() { lightboxIndex = (lightboxIndex - 1 + currentImovelFotos.length) % currentImovelFotos.length; _renderLb(); }
 function lbNext() { lightboxIndex = (lightboxIndex + 1) % currentImovelFotos.length; _renderLb(); }
 
@@ -1538,7 +1608,10 @@ function loadSiteConfig() {
         if (!doc.exists) return;
         const cfg = doc.data();
         const foto = safeEl('cfg-foto');
-        if (foto && cfg.fotoPerfil) foto.src = cfg.fotoPerfil;
+        if (foto && cfg.fotoPerfil) {
+            if (_H().setImgSrcSafely) _H().setImgSrcSafely(foto, cfg.fotoPerfil, 'profile', 'LB');
+            else foto.src = cfg.fotoPerfil;
+        }
 
         const title = safeEl('cfg-hero-title');
         if (title && cfg.heroTitulo) {

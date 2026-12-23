@@ -383,13 +383,53 @@
     }
 
     /**
-     * Aplica fallback elegante em qualquer <img> quebrada sem exibir texto alt cortado ou ícone quebrado
+     * Aplica fallback elegante em qualquer <img> quebrada, com 1 retry inteligente antes de desistir
      */
+    function _canAppendRetryParam(url) {
+        if (!/^https?:\/\//i.test(url)) return false;
+        // Evita invalidar URLs assinadas (AWS/Firebase/GCS)
+        if (/[?&](X-Amz-|Signature=|token=|GoogleAccessId=)/i.test(url)) return false;
+        return true;
+    }
+
     function applyImageFallback(imgEl, kind, label) {
         if (!imgEl || imgEl.dataset.lbFallbackApplied === '1') return;
+        const currentAttr = (imgEl.getAttribute('src') || '').trim();
+        // Nunca aplica fallback se o <img> estiver propositalmente sem src
+        if (!currentAttr || currentAttr.startsWith('data:')) return;
+
+        // 1 tentativa automática sem Referer antes de mostrar placeholder (contorna instabilidade/hotlink)
+        if (imgEl.dataset.lbRetried !== '1' && /^https?:\/\//i.test(currentAttr)) {
+            imgEl.dataset.lbRetried = '1';
+            imgEl.referrerPolicy = 'no-referrer';
+            if (_canAppendRetryParam(currentAttr)) {
+                const sep = currentAttr.includes('?') ? '&' : '?';
+                imgEl.src = `${currentAttr}${sep}_lbr=1`;
+            } else {
+                imgEl.src = currentAttr;
+            }
+            return;
+        }
+
         imgEl.dataset.lbFallbackApplied = '1';
         imgEl.classList.add('lb-img-fallback');
-        imgEl.src = getImageFallbackDataUri({ kind: kind || 'property', label: label || 'Imagem em atualização' });
+        imgEl.src = getImageFallbackDataUri({ kind: kind || 'property', label: label || 'Foto em atualização' });
+    }
+
+    function setImgSrcSafely(imgEl, url, kind, label) {
+        if (!imgEl) return;
+        const clean = String(url || '').trim();
+        delete imgEl.dataset.lbFallbackApplied;
+        delete imgEl.dataset.lbRetried;
+        imgEl.classList.remove('lb-img-fallback');
+        imgEl.referrerPolicy = 'no-referrer';
+        if (!clean) {
+            imgEl.dataset.lbFallbackApplied = '1';
+            imgEl.classList.add('lb-img-fallback');
+            imgEl.src = getImageFallbackDataUri({ kind: kind || 'property', label: label || 'Foto em atualização' });
+            return;
+        }
+        imgEl.src = clean;
     }
 
     /**
@@ -539,23 +579,41 @@
     }
 
     function initGlobalImageFallbacks() {
+        // Garante no-referrer em imagens externas já presentes no DOM
+        document.querySelectorAll('img[src^="http"]').forEach(img => {
+            if (!img.getAttribute('referrerpolicy')) img.referrerPolicy = 'no-referrer';
+        });
+
         // Escuta erros em qualquer imagem da página pública para nunca exibir ícone quebrado
         document.addEventListener('error', function (ev) {
             const target = ev.target;
             if (!target || target.tagName !== 'IMG') return;
+            const rawSrc = (target.getAttribute('src') || '').trim();
+            if (!rawSrc || rawSrc.startsWith('data:')) return;
             if (target.dataset.lbFallbackApplied === '1') return;
-            const kind = target.dataset.fallbackKind || (target.classList.contains('profile-image') || target.classList.contains('contato-profile-photo') ? 'profile' : 'property');
+            const kind = target.dataset.fallbackKind || (target.classList.contains('profile-image') || target.classList.contains('editorial-portrait-img') || target.classList.contains('contato-profile-photo') ? 'profile' : 'property');
             const label = target.dataset.fallbackLabel || (kind === 'profile' ? 'LB' : 'Foto em atualização');
             applyImageFallback(target, kind, label);
         }, true);
 
-        // Verifica imagens já falhadas antes do listener carregar
-        document.querySelectorAll('img').forEach(img => {
-            if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
-                const kind = img.dataset.fallbackKind || (img.classList.contains('profile-image') || img.classList.contains('contato-profile-photo') ? 'profile' : 'property');
-                applyImageFallback(img, kind, img.dataset.fallbackLabel);
-            }
-        });
+        // Só verifica imagens já falhadas após o evento 'load' (evita fallback prematuro em redes lentas/lazy)
+        function auditLoadedImages() {
+            document.querySelectorAll('img').forEach(img => {
+                const rawSrc = (img.getAttribute('src') || '').trim();
+                if (!rawSrc || rawSrc.startsWith('data:')) return;
+                if (img.loading === 'lazy' && img.offsetParent === null) return;
+                if (img.complete && img.naturalWidth === 0) {
+                    const kind = img.dataset.fallbackKind || (img.classList.contains('profile-image') || img.classList.contains('editorial-portrait-img') || img.classList.contains('contato-profile-photo') ? 'profile' : 'property');
+                    applyImageFallback(img, kind, img.dataset.fallbackLabel);
+                }
+            });
+        }
+
+        if (document.readyState === 'complete') {
+            auditLoadedImages();
+        } else {
+            window.addEventListener('load', auditLoadedImages, { once: true });
+        }
     }
 
     const LBHelpers = {
@@ -573,6 +631,7 @@
         getValidVideos,
         getImageFallbackDataUri,
         applyImageFallback,
+        setImgSrcSafely,
         normalizeBannerTitle,
         SPARKLE_SVG,
     };

@@ -31,7 +31,7 @@
     <meta name="apple-mobile-web-app-title" content="LB Imóveis">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
@@ -559,7 +559,7 @@
             <button type="button" class="modal-close" onclick="closeModal()" aria-label="Fechar detalhes do imóvel"><i class="fas fa-times" aria-hidden="true"></i></button>
             <div class="modal-gallery">
                 <div class="modal-main-photo-wrap">
-                    <img id="modal-main-photo" src="" alt="Foto principal do imóvel" loading="lazy" decoding="async" data-fallback-kind="property">
+                    <div id="modal-main-media-slot" class="modal-main-media-slot"></div>
                     <button type="button" class="modal-nav modal-prev" onclick="prevPhoto()" aria-label="Foto anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
                     <button type="button" class="modal-nav modal-next" onclick="nextPhoto()" aria-label="Próxima foto"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                     <div class="modal-photo-counter" id="modal-photo-counter">1 / 1</div>
@@ -605,7 +605,7 @@
 
     <!-- Lightbox -->
     <div id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Visualização ampliada da foto">
-        <img id="lb-img" src="" alt="Foto ampliada" data-fallback-kind="property">
+        <div id="lb-media-slot" class="lb-media-slot"></div>
         <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="Fechar foto ampliada"><i class="fas fa-times" aria-hidden="true"></i></button>
         <button type="button" class="lb-prev" onclick="lbPrev()" aria-label="Foto anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
         <button type="button" class="lb-next" onclick="lbNext()" aria-label="Próxima foto"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
@@ -621,11 +621,11 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <script src="config.js?v=2"></script>
+    <script src="config.js?v=3"></script>
     <script src="firebase-config.js"></script>
     <script src="tracker.js"></script>
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=9"></script>
     <script src="chat-widget.js?v=8" defer></script>
-    <script src="cookie-banner.js?v=8" defer></script>
+    <script src="cookie-banner.js?v=9" defer></script>
 </body>
 </html>

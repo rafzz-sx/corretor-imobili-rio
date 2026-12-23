@@ -60,7 +60,7 @@
       "sameAs": ["https://instagram.com/leopbomfim"]
     }
     </script>
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
     <link
         href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
@@ -158,7 +158,7 @@
                 <div class="editorial-portrait-card">
                     <img src="https://files.catbox.moe/nqdyup.png" alt="Leandro Bomfim — Corretor de Imóveis no Rio de Janeiro"
                          id="cfg-foto" class="editorial-portrait-img" data-fallback-kind="profile" data-fallback-label="LB"
-                         width="420" height="525" loading="eager" decoding="async">
+                         referrerpolicy="no-referrer" width="420" height="525" loading="eager" decoding="async">
                     <div class="editorial-portrait-scrim" aria-hidden="true"></div>
                     <div class="editorial-portrait-caption">
                         <div class="editorial-portrait-name">Leandro Bomfim</div>
@@ -213,7 +213,7 @@
                 </div>
             </div>
 
-            <div class="regions-showcase-grid">
+            <div class="regions-showcase-grid regions-showcase-grid--two">
                 <a href="imoveis.html?region=zona-sul" class="region-editorial-card">
                     <div class="re-top">
                         <div class="re-icon"><i class="fas fa-umbrella-beach" aria-hidden="true"></i></div>
@@ -237,15 +237,20 @@
                     </div>
                     <span class="re-footer">Explorar Barra &amp; Oeste <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </a>
+            </div>
 
-                <a href="imoveis.html?tipo=Terreno" class="region-editorial-card">
-                    <div class="re-top">
+            <div class="category-transversal-wrap">
+                <div class="category-transversal-label">Ou filtre por categoria especial (todas as regiões)</div>
+                <a href="imoveis.html?tipo=Terreno" class="region-editorial-card region-editorial-card--wide">
+                    <div class="re-wide-left">
                         <div class="re-icon"><i class="fas fa-drafting-compass" aria-hidden="true"></i></div>
-                        <span class="re-count" id="home-count-terrenos">Ver terrenos</span>
-                    </div>
-                    <div class="re-body">
-                        <h3>Terrenos &amp; Projetos</h3>
-                        <p>Lotes residenciais e comerciais em regiões de forte valorização para construir do seu jeito ou investir.</p>
+                        <div>
+                            <div class="re-wide-title-row">
+                                <h3>Terrenos &amp; Projetos</h3>
+                                <span class="re-count" id="home-count-terrenos">Ver terrenos</span>
+                            </div>
+                            <p>Lotes residenciais e comerciais em qualquer região do Rio para construir do seu jeito ou investir.</p>
+                        </div>
                     </div>
                     <span class="re-footer">Explorar terrenos <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
                 </a>
@@ -484,7 +489,7 @@
             <button type="button" class="modal-close" onclick="closeModal()" aria-label="Fechar detalhes do imóvel"><i class="fas fa-times" aria-hidden="true"></i></button>
             <div class="modal-gallery">
                 <div class="modal-main-photo-wrap">
-                    <img id="modal-main-photo" src="" alt="Foto principal do imóvel" loading="lazy" decoding="async" data-fallback-kind="property">
+                    <div id="modal-main-media-slot" class="modal-main-media-slot"></div>
                     <button type="button" class="modal-nav modal-prev" onclick="prevPhoto()" aria-label="Foto anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
                     <button type="button" class="modal-nav modal-next" onclick="nextPhoto()" aria-label="Próxima foto"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                     <div class="modal-photo-counter" id="modal-photo-counter">1 / 1</div>
@@ -529,7 +534,7 @@
 
     <!-- Lightbox -->
     <div id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Visualização ampliada da foto">
-        <img id="lb-img" src="" alt="Foto ampliada" data-fallback-kind="property">
+        <div id="lb-media-slot" class="lb-media-slot"></div>
         <button type="button" class="lb-close" onclick="closeLightbox()" aria-label="Fechar foto ampliada"><i class="fas fa-times" aria-hidden="true"></i></button>
         <button type="button" class="lb-prev" onclick="lbPrev()" aria-label="Foto anterior"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
         <button type="button" class="lb-next" onclick="lbNext()" aria-label="Próxima foto"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
@@ -630,12 +635,12 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-check-compat.js"></script>
-    <script src="config.js?v=2"></script>
+    <script src="config.js?v=3"></script>
     <script src="firebase-config.js"></script>
     <script src="tracker.js"></script>
-    <script src="script.js?v=8"></script>
-    <script src="index-enhancements.js?v=8"></script>
+    <script src="script.js?v=9"></script>
+    <script src="index-enhancements.js?v=9"></script>
     <script src="chat-widget.js?v=8" defer></script>
-    <script src="cookie-banner.js?v=8" defer></script>
+    <script src="cookie-banner.js?v=9" defer></script>
 </body>
 </html>
