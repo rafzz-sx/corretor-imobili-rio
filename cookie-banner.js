@@ -117,20 +117,22 @@
             @media (max-width: 680px) {
                 #lb-privacy-banner {
                     left: 0.75rem;
-                    right: 5.1rem;
+                    right: 0.75rem;
                     max-width: none;
-                    bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
+                    bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
                     flex-direction: row;
                     align-items: center;
-                    gap: 0.6rem;
-                    padding: 0.6rem 0.75rem;
+                    gap: 0.75rem;
+                    padding: 0.68rem 0.85rem;
+                    z-index: 995;
                 }
                 .lb-pb-text {
-                    font-size: 0.69rem;
+                    font-size: 0.73rem;
+                    line-height: 1.38;
                 }
                 .lb-pb-accept {
-                    padding: 0.4rem 0.78rem;
-                    font-size: 0.71rem;
+                    padding: 0.44rem 0.9rem;
+                    font-size: 0.73rem;
                 }
             }
             `;
@@ -152,6 +154,7 @@
         `;
 
         document.body.appendChild(banner);
+        document.body.classList.add('lb-privacy-open');
 
         requestAnimationFrame(() => {
             requestAnimationFrame(() => banner.classList.add('active'));
@@ -162,6 +165,7 @@
             acceptBtn.addEventListener('click', function () {
                 setConsentGiven();
                 banner.classList.remove('active');
+                document.body.classList.remove('lb-privacy-open');
                 setTimeout(() => {
                     if (banner.parentNode) banner.parentNode.removeChild(banner);
                 }, 300);

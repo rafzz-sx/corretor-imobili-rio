@@ -312,20 +312,25 @@
                 opacity: 0 !important;
                 pointer-events: none !important;
             }
-            @media (max-width: 600px) {
+            @media (max-width: 680px) {
                 #lb-contact-dock {
                     bottom: max(0.95rem, env(safe-area-inset-bottom, 0px));
                     right: max(0.95rem, env(safe-area-inset-right, 0px));
+                    transition: bottom 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+                }
+                body.lb-privacy-open #lb-contact-dock {
+                    bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
                 }
                 #lb-wa-dock { width: 52px; height: 52px; }
                 .lb-wa-tooltip {
-                    font-size: 0.72rem;
-                    max-width: calc(100vw - 5.5rem);
-                    white-space: normal;
+                    display: none !important;
                 }
                 #scroll-top-btn {
                     right: max(1.15rem, env(safe-area-inset-right, 0px)) !important;
                     bottom: calc(4.9rem + env(safe-area-inset-bottom, 0px)) !important;
+                }
+                body.lb-privacy-open #scroll-top-btn {
+                    bottom: calc(9.2rem + env(safe-area-inset-bottom, 0px)) !important;
                 }
             }
             body.admin-page #lb-contact-dock { display: none !important; }
@@ -456,7 +461,9 @@
         try {
             if (!sessionStorage.getItem('_lb_wa_tip_closed')) {
                 setTimeout(() => {
-                    if (!panel.classList.contains('open') && !document.body.classList.contains('modal-open') && !document.body.classList.contains('quiz-modal-open')) {
+                    const isMobile = window.matchMedia && window.matchMedia('(max-width: 680px)').matches;
+                    const privacyVisible = !!document.getElementById('lb-privacy-banner');
+                    if (!isMobile && !privacyVisible && !panel.classList.contains('open') && !document.body.classList.contains('modal-open') && !document.body.classList.contains('quiz-modal-open')) {
                         dock.classList.add('tooltip-visible');
                         setTimeout(() => dock.classList.remove('tooltip-visible'), 6500);
                     }
